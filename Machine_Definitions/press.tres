@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_rbpgu")
+display_name = "Press"
 metadata/_custom_type_script = "uid://bs11313ooajgi"

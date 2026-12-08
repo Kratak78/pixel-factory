@@ -12,9 +12,10 @@ var cells := PackedInt32Array()
 var next_id: int = 1 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for empty
 
-var selected_machine: Machine
+var selected_machine: MachineStats
+var placement_rotation: GlobalEnums.Direction
 
-func create_machine(origin: Vector2i, machine: Machine) -> void:
+func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	var clearance: Array[Vector2i]
 	for i in machine.machine_data.size:
 		for j in machine.machine_data.size:
@@ -22,12 +23,11 @@ func create_machine(origin: Vector2i, machine: Machine) -> void:
 	for cell in clearance:
 		if cells[cell.y * WIDTH + cell.x] != 0:
 			return
-	machines[next_id] = machine
+	machines[next_id] = Machine.new(machine, origin, placement_rotation)
 	next_id += 1
 
 func place_machine(id: int) -> void:
 	var machine: Machine = machines[id]
-	
 
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x) * cell_size
@@ -39,8 +39,10 @@ func _process(delta: float) -> void:
 	ghost.set_position(cell_to_center(cell))
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("rotate_machine"):
+		placement_rotation = (placement_rotation + 1) % 4
+
 	if event is InputEventMouseButton and event.is_pressed():
-		
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			return
 			#create_machine(cell, Machine())
