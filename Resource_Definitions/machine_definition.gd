@@ -1,4 +1,5 @@
 class_name MachineStats
 extends Resource
 
-var display_name: String
+@export var display_name: String
+@export var size: int = 1

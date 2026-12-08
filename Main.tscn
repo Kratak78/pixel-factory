@@ -1,11 +1,9 @@
 [gd_scene format=3 uid="uid://caexslxn1qi4y"]
 
 [ext_resource type="Script" uid="uid://d2u46yufd32qy" path="res://GridBuilder.gd" id="1_glv2v"]
-[ext_resource type="PackedScene" uid="uid://coemov7g2olxb" path="res://Block.tscn" id="2_uu6xs"]
 
 [node name="Main" type="Node2D" unique_id=588339112]
 script = ExtResource("1_glv2v")
-block_scene = ExtResource("2_uu6xs")
 
 [node name="Buildings" type="Node2D" parent="." unique_id=2009505921]
 
