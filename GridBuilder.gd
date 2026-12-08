@@ -9,12 +9,12 @@ extends Node2D
 
 var machines: Dictionary[int, Machine] = {}
 var cells := PackedInt32Array()
-var next_id: int = 1
+var next_id: int = 1 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for empty
 
 var selected_machine: Machine
 
-func place_machine(origin: Vector2i, machine: Machine) -> void:
+func create_machine(origin: Vector2i, machine: Machine) -> void:
 	var clearance: Array[Vector2i]
 	for i in machine.machine_data.size:
 		for j in machine.machine_data.size:
@@ -22,9 +22,12 @@ func place_machine(origin: Vector2i, machine: Machine) -> void:
 	for cell in clearance:
 		if cells[cell.y * WIDTH + cell.x] != 0:
 			return
-	var block: Node2D = machine.instantiate()
-	buildings_parent.add_child(block)
-	block.global_position = cell_to_center(clearance[0])
+	machines[next_id] = machine
+	next_id += 1
+
+func place_machine(id: int) -> void:
+	var machine: Machine = machines[id]
+	
 
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x) * cell_size
@@ -40,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			return
-			#place_machine(cell, Machine())
+			#create_machine(cell, Machine())
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			return # delete
 			
