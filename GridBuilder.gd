@@ -12,8 +12,8 @@ func place_block(cell: Vector2i) -> void:
 	if occupied_cells.has(cell) or block_scene == null:
 		return
 	var block: Node2D = block_scene.instantiate()
-	block.global_position = cell_to_center(cell)
 	buildings_parent.add_child(block)
+	block.global_position = cell_to_center(cell)
 	occupied_cells[cell] = block
 
 func cell_to_center(cell: Vector2i) -> Vector2:
