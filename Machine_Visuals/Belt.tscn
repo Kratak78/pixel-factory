@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dla6mfq2uxw0l"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a4mqd"]
+load_path = "res://.godot/imported/belt_13_cross_from_left_n_right_to_down.png-eae9097cf17b08e6160f7d34b0925299.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kv2xe"]
+load_path = "res://.godot/imported/belt_12_cross_from_left_n_right_to_up.png-678dc18d243a43f8abb6d3d75ead89e9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k8ukc"]
+load_path = "res://.godot/imported/belt_1_straight_up.png-64d73afc45f4672cc45e1030ee09a090.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_a4mqd")
+}],
+"loop": 1,
+"name": &"cross_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_kv2xe")
+}],
+"loop": 1,
+"name": &"cross_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_k8ukc")
+}],
+"loop": 1,
+"name": &"straight_up",
+"speed": 5.0
+}]
+
+[node name="Belt" type="Node2D" unique_id=1293517765]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981824157]
+sprite_frames = SubResource("SpriteFrames_gu2a8")
+animation = &"straight_up"
