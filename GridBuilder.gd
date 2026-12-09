@@ -9,20 +9,16 @@ extends Node2D
 
 var machines: Dictionary[int, Machine] = {}
 var cells := PackedInt32Array()
-var next_id: int = 1 # DO NOT USE WITHOUT INCREMENTING!!!
-# 0 for empty
+var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
+# 0 for EMPTY
+# 1 for SCRAP
 
 var selected_machine: MachineStats
 var placement_rotation: GlobalEnums.Direction
 
 func create_machine(origin: Vector2i, machine: MachineStats) -> void:
-	var clearance: Array[Vector2i]
-	for i in machine.machine_data.size:
-		for j in machine.machine_data.size:
-			clearance.append(Vector2i(i, j))
-	for cell in clearance:
-		if cells[cell.y * WIDTH + cell.x] != 0:
-			return
+	if cells[origin.y * WIDTH + origin.x] != 0:
+		return
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
 	next_id += 1
 
