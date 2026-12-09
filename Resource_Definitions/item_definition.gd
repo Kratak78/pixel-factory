@@ -1,4 +1,7 @@
 class_name ItemData
 extends Resource
 
-var display_name: String
+@export var id: StringName
+@export var display_name: String
+@export var texture: Texture2D
+@export var tint: Color = Color.WHITE #temporary before sprite come

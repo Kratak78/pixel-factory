@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://ddjc7mhoguya0"]
 
 [ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="1_rbpgu"]
-[ext_resource type="Resource" uid="uid://dahfkwoqqp4w6" path="res://Machine_SpriteSets/press_visuals.tres" id="2_4q0un"]
+[ext_resource type="Resource" uid="uid://dahfkwoqqp4w6" path="res://machines/Machine_SpriteSets/press_visuals.tres" id="2_4q0un"]
 
 [resource]
 script = ExtResource("1_rbpgu")
