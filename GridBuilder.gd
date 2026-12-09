@@ -20,11 +20,13 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	if cells[origin.y * WIDTH + origin.x] != 0:
 		return
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
+	place_machine(next_id)
 	next_id += 1
 
 func place_machine(id: int) -> void:
 	var machine: Machine = machines[id]
-
+	cells[machine.origin.y * WIDTH + machine.origin.x] = id
+ 
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x) * cell_size
 	var center_y = (cell.y) * cell_size
@@ -39,9 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		placement_rotation = (placement_rotation + 1) % 4
 
 	if event is InputEventMouseButton and event.is_pressed():
+		var cell: Vector2i = world_to_cell(get_global_mouse_position())
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			return
-			#create_machine(cell, Machine())
+			create_machine(cell, selected_machine)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			return # delete
 			
