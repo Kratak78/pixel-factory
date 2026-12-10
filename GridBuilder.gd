@@ -15,11 +15,13 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 1 for SCRAP
 
 @export var selected_machine: MachineStats
+var ghost_visual: Node2D
 var placement_rotation: GlobalEnums.Direction
 
 func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
 	ghost.size = Vector2(cell_size, cell_size)
+	ghost_visual_update()
 
 func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	if cells[origin.y * WIDTH + origin.x] != 0:
@@ -58,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			create_machine(cell, selected_machine)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			selected_machine = wipe_machine(cell)
+			ghost_visual_update()
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	var x = floori(world_pos.x / cell_size)
@@ -87,3 +90,13 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 		machine_visuals[id].queue_free()
 		machine_visuals.erase(id)
 	return machine
+
+func ghost_visual_update() -> void:
+	if ghost_visual != null:
+		ghost_visual.queue_free()
+		ghost_visual = null
+	if selected_machine != null and selected_machine.visual != null:
+		ghost_visual = selected_machine.visual.instantiate()
+		ghost.add_child(ghost_visual)
+		ghost_visual.modulate = Color(1, 1, 1, 0.5)
+		ghost_visual.position = ghost.size / 2.0
