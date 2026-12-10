@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://c8414j8ybbvty"]
+
+[ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="1_22lo0"]
+[ext_resource type="PackedScene" uid="uid://dla6mfq2uxw0l" path="res://machines/Machine_Visuals/Belt.tscn" id="2_ckcf1"]
+
+[resource]
+script = ExtResource("1_22lo0")
+display_name = "Belt"
+visual = ExtResource("2_ckcf1")
+metadata/_custom_type_script = "uid://bs11313ooajgi"

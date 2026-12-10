@@ -8,6 +8,7 @@ extends Node2D
 @onready var ghost: ColorRect = $GhostPreview
 
 var machines: Dictionary[int, Machine] = {}
+var machine_visuals: Dictionary[int, Node2D] = {}
 var cells := PackedInt32Array()
 var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
@@ -18,6 +19,7 @@ var placement_rotation: GlobalEnums.Direction
 
 func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
+	ghost.size = Vector2(cell_size, cell_size)
 
 func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	if cells[origin.y * WIDTH + origin.x] != 0:
@@ -28,20 +30,27 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 
 func place_machine(id: int) -> void:
 	var machine: Machine = machines[id]
+	var visual: PackedScene = machine.machine_data.visual
 	cells[machine.origin.y * WIDTH + machine.origin.x] = id
- 
+	if visual == null:
+		return
+	var visual_scene: Node2D = visual.instantiate()
+	buildings_parent.add_child(visual_scene)
+	visual_scene.position = cell_to_center(machine.origin)
+	machine_visuals[id] = visual_scene
+	
 func cell_to_center(cell: Vector2i) -> Vector2:
-	var center_x = (cell.x) * cell_size
-	var center_y = (cell.y) * cell_size
+	var center_x = (cell.x * cell_size) + cell_size / 2.0
+	var center_y = (cell.y * cell_size) + cell_size / 2.0
 	return Vector2(center_x, center_y)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var cell: Vector2i = world_to_cell(get_global_mouse_position())
-	ghost.set_position(cell_to_center(cell))
+	ghost.set_position(cell_to_center(cell) - ghost.size / 2.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
-		placement_rotation = (placement_rotation + 1) % 4
+		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
 
 	if event is InputEventMouseButton and event.is_pressed():
 		var cell: Vector2i = world_to_cell(get_global_mouse_position())
