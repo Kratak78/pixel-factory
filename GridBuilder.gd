@@ -14,7 +14,7 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
 
-var selected_machine: MachineStats
+@export var selected_machine: MachineStats
 var placement_rotation: GlobalEnums.Direction
 
 func _ready() -> void:
@@ -66,18 +66,24 @@ func world_to_cell(world_pos: Vector2) -> Vector2i:
 
 func wipe_machine(cell: Vector2i) -> MachineStats:
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id == 0:
+	if id < 2:
 		return
 	cells[cell.y * WIDTH + cell.x] = 0
 	var machine: MachineStats = machines[id].machine_data
 	machines.erase(id)
+	if machine_visuals.has(id):
+		machine_visuals[id].queue_free()
+		machine_visuals.erase(id)
 	return machine
 
 func destroy_machine(cell: Vector2i) -> MachineStats:
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id == 0:
+	if id < 2:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
 	var machine: MachineStats = machines[id].machine_data
 	machines.erase(id)
+	if machine_visuals.has(id):
+		machine_visuals[id].queue_free()
+		machine_visuals.erase(id)
 	return machine
