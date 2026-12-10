@@ -1,8 +1,8 @@
 extends Node2D
 
-@export var cell_size: int = 64
-@export var WIDTH: int
-@export var HEIGHT: int
+@export var cell_size: int = 32
+@export var WIDTH: int = 20
+@export var HEIGHT: int = 16
 
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
@@ -15,6 +15,9 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 
 var selected_machine: MachineStats
 var placement_rotation: GlobalEnums.Direction
+
+func _ready() -> void:
+	cells.resize(WIDTH*HEIGHT)
 
 func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	if cells[origin.y * WIDTH + origin.x] != 0:
@@ -42,16 +45,30 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.is_pressed():
 		var cell: Vector2i = world_to_cell(get_global_mouse_position())
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			return
+		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
 			create_machine(cell, selected_machine)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
-			return # delete
-			
+			selected_machine = wipe_machine(cell)
+
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	var x = floori(world_pos.x / cell_size)
 	var y = floori(world_pos.y / cell_size)
 	return Vector2i(x, y)
 
-func remove_machine(cell: Vector2i) -> void:
-	return
+func wipe_machine(cell: Vector2i) -> MachineStats:
+	var id: int = cells[cell.y * WIDTH + cell.x]
+	if id == 0:
+		return
+	cells[cell.y * WIDTH + cell.x] = 0
+	var machine: MachineStats = machines[id].machine_data
+	machines.erase(id)
+	return machine
+
+func destroy_machine(cell: Vector2i) -> MachineStats:
+	var id: int = cells[cell.y * WIDTH + cell.x]
+	if id == 0:
+		return
+	cells[cell.y * WIDTH + cell.x] = 1
+	var machine: MachineStats = machines[id].machine_data
+	machines.erase(id)
+	return machine

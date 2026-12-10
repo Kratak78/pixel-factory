@@ -470,5 +470,5 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981824157]
 sprite_frames = SubResource("SpriteFrames_gu2a8")
-animation = &"cross_down"
-frame_progress = 0.49335995
+animation = &"L_right_up"
+frame_progress = 0.6724187
