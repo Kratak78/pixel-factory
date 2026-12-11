@@ -2,7 +2,10 @@ class_name GlobalEnums
 
 enum MachineType{
 	BELT,
-	PRESS
+	PRESS,
+	EXTRUDER,
+	SHAPER,
+	SPLITTER
 }
 
 enum Direction{

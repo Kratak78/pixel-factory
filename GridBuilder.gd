@@ -17,7 +17,6 @@ var cells := PackedInt32Array()
 var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
-# 2 for FANCY_SCRAP
 
 @export var selected_machine: MachineStats:
 	set(value): # discovered setters yay!
@@ -51,7 +50,7 @@ func update_neighbors(origin: Vector2i) -> void:
 		if not is_in_bounds(origin + dir):
 			continue
 		var g : int = cells[vec_to_linear(origin + dir)]
-		if g < 3:
+		if g < 2:
 			continue
 		var visual_scene: Node2D = machine_visuals[g]
 		if visual_scene.has_method("update_visual"):
@@ -104,7 +103,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				create_machine(cursor_pos, selected_machine)
 				selected_machine = null
 		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
-			if cells[vec_to_linear(cursor_pos)] == 1 or cells[vec_to_linear(cursor_pos)] == 2:
+			if cells[vec_to_linear(cursor_pos)] == 1:
 				collect_scrap(cells[vec_to_linear(cursor_pos)])
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			selected_machine = wipe_machine(cursor_pos)
@@ -152,7 +151,7 @@ func incoming_belts(pos: Vector2i) -> Array[Vector2i]:
 	for dir in dirs:
 		if not is_in_bounds(pos + dir):
 			continue
-		if cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)] < 3:
+		if cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)] < 2:
 			continue
 		elif GlobalEnums.direction_to_vec(machines[cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)]].rotation) + dir == Vector2i.ZERO:
 			in_belts.append(dir)

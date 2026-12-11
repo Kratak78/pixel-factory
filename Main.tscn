@@ -4,11 +4,18 @@
 [ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="2_cm0pq"]
 [ext_resource type="Resource" uid="uid://ddjc7mhoguya0" path="res://machines/Machine_Definitions/press.tres" id="2_uu6xs"]
 [ext_resource type="Resource" uid="uid://c8414j8ybbvty" path="res://machines/Machine_Definitions/belt.tres" id="3_fos0i"]
+[ext_resource type="Resource" uid="uid://cabluojrxwj04" path="res://machines/Machine_Definitions/extruder.tres" id="5_lgr22"]
+[ext_resource type="Resource" uid="uid://iclcolu8fxr" path="res://machines/Machine_Definitions/shaper.tres" id="6_trn2v"]
+[ext_resource type="Resource" uid="uid://bai7obv4kc6bf" path="res://machines/Machine_Definitions/splitter.tres" id="7_03owx"]
 
 [node name="Main" type="Node2D" unique_id=588339112]
 script = ExtResource("1_glv2v")
 machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
-0: ExtResource("3_fos0i")
+0: ExtResource("3_fos0i"),
+1: ExtResource("2_uu6xs"),
+2: ExtResource("5_lgr22"),
+3: ExtResource("6_trn2v"),
+4: ExtResource("7_03owx")
 })
 selected_machine = ExtResource("2_uu6xs")
 

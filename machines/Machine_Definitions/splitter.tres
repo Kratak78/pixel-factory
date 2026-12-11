@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://bai7obv4kc6bf"]
+
+[ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="1_d5rua"]
+[ext_resource type="PackedScene" uid="uid://c3aly3bnvrtqg" path="res://machines/Machine_Visuals/splitter.tscn" id="2_d5rua"]
+
+[resource]
+script = ExtResource("1_d5rua")
+display_name = "Splitter"
+visual = ExtResource("2_d5rua")
+metadata/_custom_type_script = "uid://bs11313ooajgi"

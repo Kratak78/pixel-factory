@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://cabluojrxwj04"]
+
+[ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="1_0dryk"]
+[ext_resource type="PackedScene" uid="uid://ptf313i15acf" path="res://machines/Machine_Visuals/extruder.tscn" id="2_0dryk"]
+
+[resource]
+script = ExtResource("1_0dryk")
+display_name = "Extruder"
+visual = ExtResource("2_0dryk")
+metadata/_custom_type_script = "uid://bs11313ooajgi"
