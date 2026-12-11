@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cfxgoshgdalnu"]
 
 [ext_resource type="Script" uid="uid://dxuejsgsq6mk5" path="res://Scripts/item.gd" id="1_doj27"]
+[ext_resource type="Texture2D" uid="uid://wgi4cwi5j017" path="res://icon.svg" id="2_x81ft"]
 
 [node name="Item" type="Node2D" unique_id=147355041]
 script = ExtResource("1_doj27")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=954358029]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_x81ft")

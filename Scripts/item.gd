@@ -4,8 +4,9 @@ extends Node2D
 @export var data: ItemData
 @onready var sprite: Sprite2D = $Sprite2D
 
-
-var progress: float = 0.0
+var target_pos: Vector2
+var move_speed: float
+var is_moving: bool = false
 
 func _ready() -> void:
 	if data != null:
@@ -23,5 +24,14 @@ func apply_data() -> void:
 	sprite.texture = data.texture
 	sprite.modulate = data.tint
 
+func _process(delta: float) -> void:
+	if is_moving == true:
+		position = position.move_toward(target_pos, move_speed * delta)
+	if position == target_pos:
+		is_moving = false
+
 func move_to(from: Vector2, to: Vector2, speed: float) -> void:
-	return
+	target_pos = to
+	position = from
+	move_speed = speed
+	is_moving = true

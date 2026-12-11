@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://5ttdtv00v70s"]
 
 [ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_ffvlt"]
+[ext_resource type="Texture2D" uid="uid://wgi4cwi5j017" path="res://icon.svg" id="2_8lkox"]
 
 [resource]
 script = ExtResource("1_ffvlt")
 id = &"iron_ingot"
 display_name = "Iron Ingot"
+texture = ExtResource("2_8lkox")
 tint = Color(0.99466616, 0.89120287, 0.69457364, 1)
 metadata/_custom_type_script = "uid://dhgmi7epysj1r"

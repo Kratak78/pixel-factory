@@ -4,10 +4,16 @@ extends Node2D
 @export var WIDTH: int = 20
 @export var HEIGHT: int = 16
 
+@export var Item_scene: PackedScene
+@export var test_item: ItemData
+@export var belt_speed: float = 32.0 #1 tile/sec
+
+
 @export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
 
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
+@onready var items_parent: Node2D = $Items
 
 @onready var machine_menu: HBoxContainer = $UI/MachineMenu
 
@@ -95,6 +101,7 @@ func _process(_delta: float) -> void:
 		ghost.set_position(cell_to_center(cursor_pos) - ghost.size / 2.0)
 		ghost_visual_update()
 	ghost.visible = is_in_bounds(cursor_pos)
+	update_items()
 
 func collect_scrap(tier: int):
 	pass # TODO: SCRAP COLLECTION
@@ -113,6 +120,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if is_in_bounds(cursor_pos):
 				create_machine(cursor_pos, selected_machine)
 				selected_machine = null
+		elif event.button_index == MOUSE_BUTTON_MIDDLE:
+			if is_in_bounds(cursor_pos):
+				spawn_item(cursor_pos, test_item)
 		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
 			if cells[vec_to_linear(cursor_pos)] == 1:
 				collect_scrap(cells[vec_to_linear(cursor_pos)])
@@ -133,6 +143,8 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 		return
 	cells[cell.y * WIDTH + cell.x] = 0
 	var machine: MachineStats = machines[id].machine_data
+	if machines[id].held_item != null:
+		machines[id].held_item.queue_free()
 	machines.erase(id)
 	if machine_visuals.has(id):
 		machine_visuals[id].queue_free()
@@ -148,6 +160,8 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
 	var machine: MachineStats = machines[id].machine_data
+	if machines[id].held_item != null:
+		machines[id].held_item.queue_free()
 	machines.erase(id)
 	if machine_visuals.has(id):
 		machine_visuals[id].queue_free()
@@ -181,3 +195,36 @@ func ghost_visual_update() -> void:
 			ghost_visual.set_logic_rep(placement_rotation)
 		if ghost_visual.has_method("update_visual"):
 			ghost_visual.update_visual(incoming_belts(cursor_pos))
+
+func spawn_item(cell: Vector2i, item_data: ItemData) -> void:
+	if not is_in_bounds(cell) or Item_scene == null or item_data == null:
+		return
+	var id = cells[vec_to_linear(cell)]
+	if id < 2:
+		return
+	var machine = machines[id]
+	if machine.held_item != null:
+		return
+	var item: Item = Item_scene.instantiate()
+	item.setup(item_data)
+	item.position = cell_to_center(cell)
+	items_parent.add_child(item)
+	machine.held_item = item
+
+func update_items() -> void:
+	for machine: Machine in machines.values():
+		if machine.held_item == null or machine.held_item.is_moving:
+			continue
+		var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
+		if not is_in_bounds(next_cell):
+			continue
+		var next_cell_id = cells[vec_to_linear(next_cell)]
+		if next_cell_id < 2:
+			continue
+		var next_machine = machines[next_cell_id]
+		if next_machine.held_item != null:
+			continue
+		var item: Item = machine.held_item
+		next_machine.held_item = item
+		machine.held_item = null
+		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed) 
