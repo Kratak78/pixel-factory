@@ -4,6 +4,8 @@ extends Node2D
 @export var WIDTH: int = 20
 @export var HEIGHT: int = 16
 
+@export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
+
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
 
@@ -92,6 +94,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
 		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
 		ghost_visual_update()
+	if event.is_action_pressed("quick_belt"):
+		selected_machine = machine_selection[GlobalEnums.MachineType.BELT]
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
 			create_machine(cursor_pos, selected_machine)

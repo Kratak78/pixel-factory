@@ -1,5 +1,10 @@
 class_name GlobalEnums
 
+enum MachineType{
+	BELT,
+	PRESS
+}
+
 enum Direction{
 	NORTH = 0,
 	EAST = 1,
