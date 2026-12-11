@@ -14,7 +14,7 @@ var cursor_pos: Vector2i
 var machines: Dictionary[int, Machine] = {}
 var machine_visuals: Dictionary[int, Node2D] = {}
 var cells := PackedInt32Array()
-var next_id: int = 3 # DO NOT USE WITHOUT INCREMENTING!!!
+var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
 # 2 for FANCY_SCRAP
@@ -119,7 +119,7 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 	if not is_in_bounds(cell):
 		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id < 3:
+	if id < 2:
 		return
 	cells[cell.y * WIDTH + cell.x] = 0
 	var machine: MachineStats = machines[id].machine_data
@@ -134,7 +134,7 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 	if not is_in_bounds(cell):
 		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id < 3:
+	if id < 2:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
 	var machine: MachineStats = machines[id].machine_data
