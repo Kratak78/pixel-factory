@@ -38,8 +38,6 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 		return
 	if cells[origin.y * WIDTH + origin.x] != 0:
 		return
-	# CHANGE: WE NEED THIS BASED ON THE SELECTED MACHINE!!!
-	#	NOT JUST A GENERIC MACHINE WHICH IS A BELT NOW!!!
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
 	place_machine(next_id)
 	next_id += 1
@@ -97,7 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
 			create_machine(cursor_pos, selected_machine)
-			#selected_machine = null # UNCOMMENT ONCE selected_machine VALUE BEHAVES PROPERLY
+			selected_machine = null
 		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
 			if cells[vec_to_linear(cursor_pos)] == 1 or cells[vec_to_linear(cursor_pos)] == 2:
 				collect_scrap(cells[vec_to_linear(cursor_pos)])
