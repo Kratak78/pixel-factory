@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://c3aly3bnvrtqg"]
+
+[ext_resource type="Texture2D" uid="uid://ydp0oss00hb6" path="res://Assets/splitter_png/splitter_from_up/splitter_from_up_0001.png" id="1_bb2n6"]
+[ext_resource type="Script" uid="uid://cibmye4po221n" path="res://machines/Machine_scripts/any_machine_animation.gd" id="1_mwq5p"]
+[ext_resource type="Texture2D" uid="uid://clk7j0rx4xi88" path="res://Assets/splitter_png/splitter_from_up/splitter_from_up_0002.png" id="2_mwq5p"]
+[ext_resource type="Texture2D" uid="uid://b4bffig41ilm8" path="res://Assets/splitter_png/splitter_from_up/splitter_from_up_0003.png" id="3_552p4"]
+[ext_resource type="Texture2D" uid="uid://c1rbjkfaifxhw" path="res://Assets/splitter_png/splitter_from_up/splitter_from_up_0004.png" id="4_efmmx"]
+[ext_resource type="Texture2D" uid="uid://dxoq3jfj5da2e" path="res://Assets/splitter_png/splitter_from_right/splitter_from_right_0001.png" id="5_ayhvx"]
+[ext_resource type="Texture2D" uid="uid://boa8cl2mvxr76" path="res://Assets/splitter_png/splitter_from_right/splitter_from_right_0002.png" id="6_1jwcw"]
+[ext_resource type="Texture2D" uid="uid://cbiv24tlycfsb" path="res://Assets/splitter_png/splitter_from_right/splitter_from_right_0003.png" id="7_dwhey"]
+[ext_resource type="Texture2D" uid="uid://pjy1w4q0hpeq" path="res://Assets/splitter_png/splitter_from_right/splitter_from_right_0004.png" id="8_q24dq"]
+[ext_resource type="Texture2D" uid="uid://bmywbdqcgb4fd" path="res://Assets/splitter_png/splitter_from_left/splitter_from_left_0001.png" id="9_2wfvx"]
+[ext_resource type="Texture2D" uid="uid://0f3n8fs1bngj" path="res://Assets/splitter_png/splitter_from_left/splitter_from_left_0002.png" id="10_2m5iw"]
+[ext_resource type="Texture2D" uid="uid://kvdhjn4n056x" path="res://Assets/splitter_png/splitter_from_left/splitter_from_left_0003.png" id="11_jmx7k"]
+[ext_resource type="Texture2D" uid="uid://dgf6kyguaojb4" path="res://Assets/splitter_png/splitter_from_left/splitter_from_left_0004.png" id="12_qxero"]
+[ext_resource type="Texture2D" uid="uid://d1rhfx1r5fj2f" path="res://Assets/splitter_png/splitter_from_down/splitter_from_down_0001.png" id="13_ns27q"]
+[ext_resource type="Texture2D" uid="uid://damvkqtxj4al2" path="res://Assets/splitter_png/splitter_from_down/splitter_from_down_0002.png" id="14_2w4pi"]
+[ext_resource type="Texture2D" uid="uid://cpuks8l8xht77" path="res://Assets/splitter_png/splitter_from_down/splitter_from_down_0003.png" id="15_q4ne2"]
+[ext_resource type="Texture2D" uid="uid://boy728mp4jtt5" path="res://Assets/splitter_png/splitter_from_down/splitter_from_down_0004.png" id="16_lpqh3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6h34y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bb2n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mwq5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_552p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_efmmx")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ayhvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1jwcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dwhey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q24dq")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_2wfvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2m5iw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jmx7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qxero")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_ns27q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2w4pi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_q4ne2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_lpqh3")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="splitter" type="Node2D" unique_id=1225644290]
+script = ExtResource("1_mwq5p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1340326175]
+sprite_frames = SubResource("SpriteFrames_6h34y")
+animation = &"down"

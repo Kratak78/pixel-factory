@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ptf313i15acf"]
+
+[ext_resource type="Texture2D" uid="uid://dyeeo1702ah0d" path="res://Assets/rod_maker_png/rod_maker_back_side/rod_maker_back_side_0001.png" id="1_gh0rd"]
+[ext_resource type="Script" uid="uid://cibmye4po221n" path="res://machines/Machine_scripts/any_machine_animation.gd" id="1_tn0ki"]
+[ext_resource type="Texture2D" uid="uid://wgqm5yxvmswa" path="res://Assets/rod_maker_png/rod_maker_back_side/rod_maker_back_side_0002.png" id="2_tn0ki"]
+[ext_resource type="Texture2D" uid="uid://dl5fty1kjpr7f" path="res://Assets/rod_maker_png/rod_maker_back_side/rod_maker_back_side_0003.png" id="3_mu3e4"]
+[ext_resource type="Texture2D" uid="uid://c12hfpd7bjde8" path="res://Assets/rod_maker_png/rod_maker_back_side/rod_maker_back_side_0004.png" id="4_r2y0s"]
+[ext_resource type="Texture2D" uid="uid://cv315rtd7n7co" path="res://Assets/rod_maker_png/rod_maker_right_side/rod_maker_eft_side_0001.png" id="5_8c5c0"]
+[ext_resource type="Texture2D" uid="uid://qshp7ydvrhso" path="res://Assets/rod_maker_png/rod_maker_right_side/rod_maker_eft_side_0002.png" id="6_p23pw"]
+[ext_resource type="Texture2D" uid="uid://cm4lhb8lho53t" path="res://Assets/rod_maker_png/rod_maker_right_side/rod_maker_eft_side_0003.png" id="7_m00sr"]
+[ext_resource type="Texture2D" uid="uid://5c00loopouec" path="res://Assets/rod_maker_png/rod_maker_right_side/rod_maker_eft_side_0004.png" id="8_or807"]
+[ext_resource type="Texture2D" uid="uid://cwehxpml3bwcd" path="res://Assets/rod_maker_png/rod_maker_left_side/rod_maker_left_side_0001.png" id="9_c2r21"]
+[ext_resource type="Texture2D" uid="uid://voriu3oanha1" path="res://Assets/rod_maker_png/rod_maker_left_side/rod_maker_left_side_0002.png" id="10_ydrym"]
+[ext_resource type="Texture2D" uid="uid://dfbmgftebgy3" path="res://Assets/rod_maker_png/rod_maker_left_side/rod_maker_left_side_0003.png" id="11_wdss0"]
+[ext_resource type="Texture2D" uid="uid://bv67hpgfx1bol" path="res://Assets/rod_maker_png/rod_maker_left_side/rod_maker_left_side_0004.png" id="12_ml2jj"]
+[ext_resource type="Texture2D" uid="uid://ck02svkn4hoep" path="res://Assets/rod_maker_png/rod_maker_front_side/rod_maker_front_side_0001.png" id="13_id28m"]
+[ext_resource type="Texture2D" uid="uid://dr0ibmxsa88ai" path="res://Assets/rod_maker_png/rod_maker_front_side/rod_maker_front_side_0002.png" id="14_rirm1"]
+[ext_resource type="Texture2D" uid="uid://ddk7a6mjnmrp3" path="res://Assets/rod_maker_png/rod_maker_front_side/rod_maker_front_side_0003.png" id="15_o5qle"]
+[ext_resource type="Texture2D" uid="uid://cmk8eh04xkhs5" path="res://Assets/rod_maker_png/rod_maker_front_side/rod_maker_front_side_0004.png" id="16_sjxlt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gh0rd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tn0ki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mu3e4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r2y0s")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8c5c0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_p23pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_m00sr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_or807")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_c2r21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ydrym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wdss0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ml2jj")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_id28m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rirm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_o5qle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sjxlt")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="extruder" type="Node2D" unique_id=69607665]
+script = ExtResource("1_tn0ki")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=234294068]
+sprite_frames = SubResource("SpriteFrames_gu2a8")
+animation = &"left"
+frame_progress = 0.4902487
