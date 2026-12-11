@@ -160,23 +160,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("9_dxxdu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_4exub")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_cfwi1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_tfr6k")
-}],
-"loop": 1,
-"name": &"L_keft_up",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("13_aag4p")
 }, {
 "duration": 1.0,
@@ -190,6 +173,23 @@ animations = [{
 }],
 "loop": 1,
 "name": &"L_left_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_dxxdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4exub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cfwi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tfr6k")
+}],
+"loop": 1,
+"name": &"L_left_up",
 "speed": 5.0
 }, {
 "frames": [{
@@ -640,4 +640,4 @@ script = ExtResource("1_is28p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981824157]
 sprite_frames = SubResource("SpriteFrames_gu2a8")
-animation = &"T_pass_up_left"
+animation = &"L_left_up"

@@ -12,9 +12,10 @@ var cursor_pos: Vector2i
 var machines: Dictionary[int, Machine] = {}
 var machine_visuals: Dictionary[int, Node2D] = {}
 var cells := PackedInt32Array()
-var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
+var next_id: int = 3 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
+# 2 for FANCY_SCRAP
 
 @export var selected_machine: MachineStats:
 	set(value): # discovered setters yay!
@@ -29,7 +30,12 @@ func _ready() -> void:
 	ghost.size = Vector2(cell_size, cell_size)
 	ghost_visual_update()
 
+func is_in_bounds(cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.x < WIDTH and cell.y >= 0 and cell.y < HEIGHT
+
 func create_machine(origin: Vector2i, machine: MachineStats) -> void:
+	if not is_in_bounds(origin):
+		return
 	if cells[origin.y * WIDTH + origin.x] != 0:
 		return
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
@@ -49,7 +55,7 @@ func place_machine(id: int) -> void:
 	if visual_scene.has_method("set_logic_rep"):
 		visual_scene.set_logic_rep(machine.rotation)
 	if visual_scene.has_method("update_visual"):
-		visual_scene.update_visual()
+		visual_scene.update_visual(incoming_belts(machine.origin))
 	
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x * cell_size) + cell_size / 2.0
@@ -57,8 +63,12 @@ func cell_to_center(cell: Vector2i) -> Vector2:
 	return Vector2(center_x, center_y)
 
 func _process(_delta: float) -> void:
-	var cursor_pos: Vector2i = world_to_cell(get_global_mouse_position())
-	ghost.set_position(cell_to_center(cursor_pos) - ghost.size / 2.0)
+	var new_pos = world_to_cell(get_global_mouse_position())
+	if new_pos != cursor_pos:
+		cursor_pos = new_pos
+		ghost.set_position(cell_to_center(cursor_pos) - ghost.size / 2.0)
+		ghost_visual_update()
+	ghost.visible = is_in_bounds(cursor_pos)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
@@ -78,6 +88,8 @@ func world_to_cell(world_pos: Vector2) -> Vector2i:
 	return Vector2i(x, y)
 
 func wipe_machine(cell: Vector2i) -> MachineStats:
+	if not is_in_bounds(cell):
+		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
 	if id < 2:
 		return
@@ -90,6 +102,8 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 	return machine
 
 func destroy_machine(cell: Vector2i) -> MachineStats:
+	if not is_in_bounds(cell):
+		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
 	if id < 2:
 		return
@@ -100,6 +114,19 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 		machine_visuals[id].queue_free()
 		machine_visuals.erase(id)
 	return machine
+
+func incoming_belts(pos: Vector2i) -> Array[Vector2i]:
+	var in_belts: Array[Vector2i] = []
+	
+	var dirs: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+	for dir in dirs:
+		if not is_in_bounds(pos + dir):
+			continue
+		if cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)] < 3:
+			continue
+		elif GlobalEnums.direction_to_vec(machines[cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)]].rotation) + dir == Vector2i.ZERO:
+			in_belts.append(dir)
+	return in_belts
 
 func ghost_visual_update() -> void:
 	if ghost_visual != null:
@@ -113,4 +140,4 @@ func ghost_visual_update() -> void:
 		if ghost_visual.has_method("set_logic_rep"):
 			ghost_visual.set_logic_rep(placement_rotation)
 		if ghost_visual.has_method("update_visual"):
-			ghost_visual.update_visual()
+			ghost_visual.update_visual(incoming_belts(cursor_pos))
