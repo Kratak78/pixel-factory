@@ -9,6 +9,8 @@ extends Node2D
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
 
+@onready var machine_menu: HBoxContainer = $UI/MachineMenu
+
 var cursor_pos: Vector2i
 
 var machines: Dictionary[int, Machine] = {}
@@ -30,6 +32,15 @@ func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
 	ghost.size = Vector2(cell_size, cell_size)
 	ghost_visual_update()
+	for value in machine_selection.values():
+		var button := Button.new()
+		button.text = value.display_name
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(machine_selector.bind(value))
+		machine_menu.add_child(button)
+
+func machine_selector(machine: MachineStats) -> void:
+	selected_machine = machine
 
 func is_in_bounds(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.x < WIDTH and cell.y >= 0 and cell.y < HEIGHT
