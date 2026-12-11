@@ -10,7 +10,7 @@ func set_logic_rep(_direction: GlobalEnums.Direction) -> void:
 func _ready() -> void:
 	is_ready = true
 
-func update_visual() -> void:
+func update_visual(other_belts: Array[Vector2i]) -> void:
 	if !is_ready:
 		return
 	if direction == GlobalEnums.Direction.NORTH:

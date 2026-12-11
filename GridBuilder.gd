@@ -7,6 +7,8 @@ extends Node2D
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
 
+var cursor_pos: Vector2i
+
 var machines: Dictionary[int, Machine] = {}
 var machine_visuals: Dictionary[int, Node2D] = {}
 var cells := PackedInt32Array()
@@ -55,8 +57,8 @@ func cell_to_center(cell: Vector2i) -> Vector2:
 	return Vector2(center_x, center_y)
 
 func _process(_delta: float) -> void:
-	var cell: Vector2i = world_to_cell(get_global_mouse_position())
-	ghost.set_position(cell_to_center(cell) - ghost.size / 2.0)
+	var cursor_pos: Vector2i = world_to_cell(get_global_mouse_position())
+	ghost.set_position(cell_to_center(cursor_pos) - ghost.size / 2.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
@@ -64,11 +66,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		ghost_visual_update()
 
 	if event is InputEventMouseButton and event.is_pressed():
-		var cell: Vector2i = world_to_cell(get_global_mouse_position())
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
-			create_machine(cell, selected_machine)
+			create_machine(cursor_pos, selected_machine)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
-			selected_machine = wipe_machine(cell)
+			selected_machine = wipe_machine(cursor_pos)
 			ghost_visual_update()
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:
