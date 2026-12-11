@@ -48,6 +48,8 @@ func update_neighbors(origin: Vector2i) -> void:
 	var dirs: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 	
 	for dir in dirs:
+		if not is_in_bounds(origin + dir):
+			continue
 		var g : int = cells[vec_to_linear(origin + dir)]
 		if g < 3:
 			continue
@@ -98,8 +100,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		selected_machine = machine_selection[GlobalEnums.MachineType.BELT]
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
-			create_machine(cursor_pos, selected_machine)
-			selected_machine = null
+			if is_in_bounds(cursor_pos):
+				create_machine(cursor_pos, selected_machine)
+				selected_machine = null
 		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
 			if cells[vec_to_linear(cursor_pos)] == 1 or cells[vec_to_linear(cursor_pos)] == 2:
 				collect_scrap(cells[vec_to_linear(cursor_pos)])
@@ -116,7 +119,7 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 	if not is_in_bounds(cell):
 		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id < 2:
+	if id < 3:
 		return
 	cells[cell.y * WIDTH + cell.x] = 0
 	var machine: MachineStats = machines[id].machine_data
@@ -124,13 +127,14 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 	if machine_visuals.has(id):
 		machine_visuals[id].queue_free()
 		machine_visuals.erase(id)
+	update_neighbors(cell)
 	return machine
 
 func destroy_machine(cell: Vector2i) -> MachineStats:
 	if not is_in_bounds(cell):
 		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
-	if id < 2:
+	if id < 3:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
 	var machine: MachineStats = machines[id].machine_data
@@ -138,6 +142,7 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 	if machine_visuals.has(id):
 		machine_visuals[id].queue_free()
 		machine_visuals.erase(id)
+	update_neighbors(cell)
 	return machine
 
 func incoming_belts(pos: Vector2i) -> Array[Vector2i]:
