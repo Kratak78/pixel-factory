@@ -38,9 +38,22 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 		return
 	if cells[origin.y * WIDTH + origin.x] != 0:
 		return
+	# CHANGE: WE NEED THIS BASED ON THE SELECTED MACHINE!!!
+	#	NOT JUST A GENERIC MACHINE WHICH IS A BELT NOW!!!
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
 	place_machine(next_id)
 	next_id += 1
+
+func update_neighbors(origin: Vector2i) -> void:
+	var dirs: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+	
+	for dir in dirs:
+		var g : int = cells[vec_to_linear(origin + dir)]
+		if g < 3:
+			continue
+		var visual_scene: Node2D = machine_visuals[g]
+		if visual_scene.has_method("update_visual"):
+			visual_scene.update_visual(incoming_belts(origin + dir))
 
 func place_machine(id: int) -> void:
 	var machine: Machine = machines[id]
@@ -56,6 +69,7 @@ func place_machine(id: int) -> void:
 		visual_scene.set_logic_rep(machine.rotation)
 	if visual_scene.has_method("update_visual"):
 		visual_scene.update_visual(incoming_belts(machine.origin))
+	update_neighbors(machine.origin)
 	
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x * cell_size) + cell_size / 2.0
@@ -70,15 +84,24 @@ func _process(_delta: float) -> void:
 		ghost_visual_update()
 	ghost.visible = is_in_bounds(cursor_pos)
 
+func collect_scrap(tier: int):
+	pass # TODO: SCRAP COLLECTION
+
+func vec_to_linear(vec: Vector2i):
+	return vec.y * WIDTH + vec.x
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
 		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
 		ghost_visual_update()
-
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
 			create_machine(cursor_pos, selected_machine)
-		if event.button_index == MOUSE_BUTTON_RIGHT:
+			#selected_machine = null # UNCOMMENT ONCE selected_machine VALUE BEHAVES PROPERLY
+		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
+			if cells[vec_to_linear(cursor_pos)] == 1 or cells[vec_to_linear(cursor_pos)] == 2:
+				collect_scrap(cells[vec_to_linear(cursor_pos)])
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			selected_machine = wipe_machine(cursor_pos)
 			ghost_visual_update()
 
