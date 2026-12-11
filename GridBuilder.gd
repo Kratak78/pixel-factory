@@ -14,7 +14,11 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
 
-@export var selected_machine: MachineStats
+@export var selected_machine: MachineStats:
+	set(value): # discovered setters yay!
+		selected_machine = value
+		if is_node_ready():
+			ghost_visual_update()
 var ghost_visual: Node2D
 var placement_rotation: GlobalEnums.Direction
 
@@ -41,7 +45,7 @@ func place_machine(id: int) -> void:
 	visual_scene.position = cell_to_center(machine.origin)
 	machine_visuals[id] = visual_scene
 	if visual_scene.has_method("set_logic_rep"):
-		visual_scene.set_logic_rep(machine)
+		visual_scene.set_logic_rep(machine.rotation)
 	if visual_scene.has_method("update_visual"):
 		visual_scene.update_visual()
 	
@@ -57,6 +61,7 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
 		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
+		ghost_visual_update()
 
 	if event is InputEventMouseButton and event.is_pressed():
 		var cell: Vector2i = world_to_cell(get_global_mouse_position())
@@ -104,3 +109,7 @@ func ghost_visual_update() -> void:
 		ghost.add_child(ghost_visual)
 		ghost_visual.modulate = Color(1, 1, 1, 0.5)
 		ghost_visual.position = ghost.size / 2.0
+		if ghost_visual.has_method("set_logic_rep"):
+			ghost_visual.set_logic_rep(placement_rotation)
+		if ghost_visual.has_method("update_visual"):
+			ghost_visual.update_visual()

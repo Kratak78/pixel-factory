@@ -1,17 +1,23 @@
 extends Node2D
 
 @onready var animation: AnimatedSprite2D = $AnimatedSprite2D
-var logic_belt: Machine
+var direction: GlobalEnums.Direction
+var is_ready: bool = false
 
-func set_logic_rep(logic: Machine) -> void:
-	logic_belt = logic
+func set_logic_rep(_direction: GlobalEnums.Direction) -> void:
+	direction = _direction
 
-func update_visual():
-	if logic_belt.rotation == GlobalEnums.Direction.NORTH:
+func _ready() -> void:
+	is_ready = true
+
+func update_visual() -> void:
+	if !is_ready:
+		return
+	if direction == GlobalEnums.Direction.NORTH:
 		animation.play("straight_up")
-	elif logic_belt.rotation == GlobalEnums.Direction.EAST:
+	elif direction == GlobalEnums.Direction.EAST:
 		animation.play("straight_right")
-	elif logic_belt.rotation == GlobalEnums.Direction.SOUTH:
+	elif direction == GlobalEnums.Direction.SOUTH:
 		animation.play("straight_down")
-	elif logic_belt.rotation == GlobalEnums.Direction.WEST:
+	elif direction == GlobalEnums.Direction.WEST:
 		animation.play("straight_left")
