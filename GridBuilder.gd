@@ -40,6 +40,10 @@ func place_machine(id: int) -> void:
 	buildings_parent.add_child(visual_scene)
 	visual_scene.position = cell_to_center(machine.origin)
 	machine_visuals[id] = visual_scene
+	if visual_scene.has_method("set_logic_rep"):
+		visual_scene.set_logic_rep(machine)
+	if visual_scene.has_method("update_visual"):
+		visual_scene.update_visual()
 	
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x * cell_size) + cell_size / 2.0

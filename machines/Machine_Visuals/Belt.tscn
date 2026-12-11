@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dla6mfq2uxw0l"]
 
 [ext_resource type="Texture2D" uid="uid://dkhg664yhvk0v" path="res://Assets/belts_png/turn/belt_17_turn_upper_right_corner_from_left_to_down/belt_17_turn_upper_right_corner_from_left_to_down_0001.png" id="1_1lcr1"]
+[ext_resource type="Script" uid="uid://mh1gwk4wyvgm" path="res://machines/Machine_scripts/belt_script.gd" id="1_is28p"]
 [ext_resource type="Texture2D" uid="uid://pg8hahqw3w6h" path="res://Assets/belts_png/turn/belt_17_turn_upper_right_corner_from_left_to_down/belt_17_turn_upper_right_corner_from_left_to_down_0002.png" id="2_d6gfl"]
 [ext_resource type="Texture2D" uid="uid://dwjwa2j3dnmd1" path="res://Assets/belts_png/turn/belt_17_turn_upper_right_corner_from_left_to_down/belt_17_turn_upper_right_corner_from_left_to_down_0003.png" id="3_uu2v5"]
 [ext_resource type="Texture2D" uid="uid://bdbycfhaow3sf" path="res://Assets/belts_png/turn/belt_17_turn_upper_right_corner_from_left_to_down/belt_17_turn_upper_right_corner_from_left_to_down_0004.png" id="4_a3qch"]
@@ -635,6 +636,7 @@ animations = [{
 }]
 
 [node name="Belt" type="Node2D" unique_id=1293517765]
+script = ExtResource("1_is28p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981824157]
 sprite_frames = SubResource("SpriteFrames_gu2a8")
