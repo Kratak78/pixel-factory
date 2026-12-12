@@ -5,8 +5,42 @@ class_name Machine
 var rotation: GlobalEnums.Direction
 var origin: Vector2i
 var held_item: Item = null
+var input_buffer: Dictionary[ItemData, int] = {}
+@export var active_recipe: RecipeData = null
+var craft_timer: float = 0.0
+var output_queue: Array[ItemData] = []
 
 func _init(_machine_data: MachineStats, _origin: Vector2i, _rotation: GlobalEnums.Direction) -> void:
 	machine_data = _machine_data
 	origin = _origin
 	rotation = _rotation
+
+func try_accept_item(item_data: ItemData) -> bool:
+	for recipe: RecipeData in machine_data.recipes:
+		if recipe.inputs.has(item_data):
+			input_buffer[item_data] = input_buffer.get(item_data, 0) + 1
+			return true
+	return false
+
+func can_craft(recipe: RecipeData) -> bool:
+	for item: ItemData in recipe.inputs:
+		if input_buffer.get(item, 0) < recipe.inputs[item]:
+			return false
+	return true
+
+func tick_crafting(delta: float) -> void:
+	if active_recipe == null:
+		for recipe: RecipeData in machine_data.recipes:
+			if can_craft(recipe):
+				for input: ItemData in recipe.inputs:
+					input_buffer[input] -= recipe.inputs[input]
+				active_recipe = recipe
+				craft_timer = recipe.craft_time
+				break
+	if active_recipe != null:
+		craft_timer -= delta
+		if craft_timer <= 0.0:
+			for out_item: ItemData in active_recipe.outputs:
+				for i in range(active_recipe.outputs[out_item]):
+					output_queue.append(out_item)
+			active_recipe = null

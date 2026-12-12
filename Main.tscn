@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="2_cm0pq"]
 [ext_resource type="Resource" uid="uid://ddjc7mhoguya0" path="res://machines/Machine_Definitions/press.tres" id="2_uu6xs"]
 [ext_resource type="Resource" uid="uid://c8414j8ybbvty" path="res://machines/Machine_Definitions/belt.tres" id="3_fos0i"]
-[ext_resource type="Resource" uid="uid://5ttdtv00v70s" path="res://Items/Item_Definitions/new_resource.tres" id="3_wkp8b"]
+[ext_resource type="Resource" uid="uid://5ttdtv00v70s" path="res://Items/Item_Definitions/iron_ingot.tres" id="3_wkp8b"]
 [ext_resource type="Resource" uid="uid://cabluojrxwj04" path="res://machines/Machine_Definitions/extruder.tres" id="5_lgr22"]
 [ext_resource type="Resource" uid="uid://iclcolu8fxr" path="res://machines/Machine_Definitions/shaper.tres" id="6_trn2v"]
 [ext_resource type="Resource" uid="uid://bai7obv4kc6bf" path="res://machines/Machine_Definitions/splitter.tres" id="7_03owx"]

@@ -94,14 +94,14 @@ func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_y = (cell.y * cell_size) + cell_size / 2.0
 	return Vector2(center_x, center_y)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var new_pos = world_to_cell(get_global_mouse_position())
 	if new_pos != cursor_pos:
 		cursor_pos = new_pos
 		ghost.set_position(cell_to_center(cursor_pos) - ghost.size / 2.0)
 		ghost_visual_update()
 	ghost.visible = is_in_bounds(cursor_pos)
-	update_items()
+	update_items(delta)
 
 func collect_scrap(tier: int):
 	pass # TODO: SCRAP COLLECTION
@@ -211,20 +211,56 @@ func spawn_item(cell: Vector2i, item_data: ItemData) -> void:
 	items_parent.add_child(item)
 	machine.held_item = item
 
-func update_items() -> void:
-	for machine: Machine in machines.values():
-		if machine.held_item == null or machine.held_item.is_moving:
+func update_items(delta: float) -> void:
+	for id: int in machines.keys():
+		if not machines.has(id):
 			continue
+		var machine: Machine = machines[id]
+		match machine.machine_data.type:
+			GlobalEnums.MachineType.BELT:
+				step_belt(machine)
+			GlobalEnums.MachineType.PRESS, GlobalEnums.MachineType.EXTRUDER, GlobalEnums.MachineType.SHAPER:
+				step_machine(machine, delta)
+
+func step_belt(machine):
+	if machine.held_item == null or machine.held_item.is_moving:
+		return
+	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
+	if not is_in_bounds(next_cell):
+		return
+	var next_cell_id = cells[vec_to_linear(next_cell)]
+	if next_cell_id < 2:
+		return
+	var next_machine = machines[next_cell_id]
+	if next_machine.held_item != null:
+		return
+	var item: Item = machine.held_item
+	next_machine.held_item = item
+	machine.held_item = null
+	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
+
+func step_machine(machine, delta):
+	if machine.held_item != null and not machine.held_item.is_moving:
+		var item_data: ItemData = machine.held_item.data
+		machine.held_item.queue_free()
+		machine.held_item = null
+		if not machine.try_accept_item(item_data):
+			destroy_machine(machine.origin)
+			return
+	machine.tick_crafting(delta)
+	if machine.output_queue.size() > 0:
 		var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
 		if not is_in_bounds(next_cell):
-			continue
+			return
 		var next_cell_id = cells[vec_to_linear(next_cell)]
 		if next_cell_id < 2:
-			continue
+			return
 		var next_machine = machines[next_cell_id]
 		if next_machine.held_item != null:
-			continue
-		var item: Item = machine.held_item
+			return
+		var out_data: ItemData = machine.output_queue.pop_front()
+		var item: Item = Item_scene.instantiate()
+		item.setup(out_data)
+		items_parent.add_child(item)
 		next_machine.held_item = item
-		machine.held_item = null
-		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed) 
+		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
