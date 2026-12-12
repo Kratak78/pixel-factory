@@ -293,7 +293,7 @@ func update_items(delta: float) -> void:
 				step_tunnel(machine, false)
 
 func step_tunnel(machine, input:bool = true) -> void:
-	if machine.held_item.is_moving:
+	if machine.held_item == null or machine.held_item.is_moving:
 		return
 	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation) * (machine.jump if input else 1)
 	if not is_in_bounds(next_cell):

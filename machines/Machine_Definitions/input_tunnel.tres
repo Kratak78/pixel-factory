@@ -8,4 +8,5 @@
 script = ExtResource("2_riy05")
 display_name = "Input Tunnel"
 visual = ExtResource("3_riy05")
+type = 9
 metadata/_custom_type_script = "uid://bs11313ooajgi"
