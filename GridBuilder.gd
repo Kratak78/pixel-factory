@@ -221,8 +221,10 @@ func update_items(delta: float) -> void:
 				step_belt(machine)
 			GlobalEnums.MachineType.PRESS, GlobalEnums.MachineType.EXTRUDER, GlobalEnums.MachineType.SHAPER:
 				step_machine(machine, delta)
+			GlobalEnums.MachineType.SPLITTER:
+				step_splitter(machine)
 
-func step_belt(machine):
+func step_belt(machine) -> void:
 	if machine.held_item == null or machine.held_item.is_moving:
 		return
 	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
@@ -232,6 +234,8 @@ func step_belt(machine):
 	if next_cell_id < 2:
 		return
 	var next_machine = machines[next_cell_id]
+	if not next_machine.can_accept_from(machine.rotation):
+			return
 	if next_machine.held_item != null:
 		return
 	var item: Item = machine.held_item
@@ -239,7 +243,7 @@ func step_belt(machine):
 	machine.held_item = null
 	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
-func step_machine(machine, delta):
+func step_machine(machine, delta) -> void:
 	if machine.held_item != null and not machine.held_item.is_moving:
 		var item_data: ItemData = machine.held_item.data
 		machine.held_item.queue_free()
@@ -256,6 +260,8 @@ func step_machine(machine, delta):
 		if next_cell_id < 2:
 			return
 		var next_machine = machines[next_cell_id]
+		if not next_machine.can_accept_from(machine.rotation):
+			return
 		if next_machine.held_item != null:
 			return
 		var out_data: ItemData = machine.output_queue.pop_front()
@@ -264,3 +270,33 @@ func step_machine(machine, delta):
 		items_parent.add_child(item)
 		next_machine.held_item = item
 		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
+
+func step_splitter(machine) -> void:
+	if machine.held_item == null or machine.held_item.is_moving:
+		return
+	var out_dir
+	match machine.split_index:
+		0:
+			out_dir = (machine.rotation + 3) % 4
+			machine.split_index = (machine.split_index + 1) % 3
+		1:
+			out_dir = machine.rotation
+			machine.split_index = (machine.split_index + 1) % 3
+		2:
+			out_dir = (machine.rotation + 1) % 4
+			machine.split_index = (machine.split_index + 1) % 3
+	var next_cell = machine.origin + GlobalEnums.direction_to_vec(out_dir)
+	if not is_in_bounds(next_cell):
+		return
+	var next_cell_id = cells[vec_to_linear(next_cell)]
+	if next_cell_id < 2:
+		return
+	var next_machine = machines[next_cell_id]
+	if not next_machine.can_accept_from(out_dir):
+			return
+	if next_machine.held_item != null:
+		return
+	var item: Item = machine.held_item
+	next_machine.held_item = item
+	machine.held_item = null
+	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
