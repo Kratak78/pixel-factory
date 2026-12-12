@@ -5,11 +5,13 @@ extends Node2D
 @export var HEIGHT: int = 16
 
 @export var Item_scene: PackedScene
-@export var test_item: ItemData
 @export var belt_speed: float = 32.0 #1 tile/sec
 
 @export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
 
+@export var copper_ore: ItemData
+@export var iron_ore: ItemData
+@export var gold_ore: ItemData
 @export var scrap_pile: PackedScene
 @export var scrap_clicks: int = 15
 var scrap_hp: Dictionary[Vector2i, int] = {}
@@ -48,8 +50,10 @@ func _ready() -> void:
 	ghost.size = Vector2(cell_size, cell_size)
 	ghost_visual_update()
 	
-	create_window(Vector2i(0, 7), output_window_stats, GlobalEnums.Direction.EAST, test_item)
-	create_window(Vector2i(WIDTH - 1, 7), input_window_stats, GlobalEnums.Direction.WEST)
+	create_window(Vector2i(0, 4), output_window_stats, GlobalEnums.Direction.EAST, copper_ore)
+	create_window(Vector2i(0, 7), output_window_stats, GlobalEnums.Direction.EAST, gold_ore)
+	create_window(Vector2i(0, 10), output_window_stats, GlobalEnums.Direction.EAST, iron_ore)
+	create_window(Vector2i(WIDTH - 1, 7), input_window_stats, GlobalEnums.Direction.EAST)
 	
 	for value in machine_selection.values():
 		var button := Button.new()
@@ -95,8 +99,10 @@ func update_neighbors(origin: Vector2i) -> void:
 		if g < 2:
 			continue
 		var visual_scene: Node2D = machine_visuals[g]
+		var incoming = incoming_belts(origin + dir)
+		machines[g].is_junction = incoming.size() > 1
 		if visual_scene.has_method("update_visual"):
-			visual_scene.update_visual(incoming_belts(origin + dir))
+			visual_scene.update_visual(incoming)
 
 func place_machine(id: int) -> void:
 	var machine: Machine = machines[id]
@@ -110,8 +116,10 @@ func place_machine(id: int) -> void:
 	machine_visuals[id] = visual_scene
 	if visual_scene.has_method("set_logic_rep"):
 		visual_scene.set_logic_rep(machine.rotation)
+	var incoming = incoming_belts(machine.origin)
+	machine.is_junction = incoming.size() > 1
 	if visual_scene.has_method("update_visual"):
-		visual_scene.update_visual(incoming_belts(machine.origin))
+		visual_scene.update_visual(incoming)
 	update_neighbors(machine.origin)
 
 func cell_to_center(cell: Vector2i) -> Vector2:
@@ -149,10 +157,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT && selected_machine:
 			if is_in_bounds(cursor_pos):
 				create_machine(cursor_pos, selected_machine)
-				selected_machine = null
-		elif event.button_index == MOUSE_BUTTON_MIDDLE:
-			if is_in_bounds(cursor_pos):
-				spawn_item(cursor_pos, test_item)
 		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine && is_in_bounds(cursor_pos):
 			if cells[vec_to_linear(cursor_pos)] == 1:
 				collect_scrap(cursor_pos)
@@ -276,7 +280,13 @@ func update_items(delta: float) -> void:
 				step_output_window(machine, delta)
 
 func step_belt(machine) -> void:
-	if machine.held_item == null or machine.held_item.is_moving:
+	if machine.held_item == null:
+		machine.merge_wait += 1
+		if machine.merge_wait >= 2:
+			machine.split_index = (machine.split_index + 1) % 4
+			machine.merge_wait = 0
+		return
+	if machine.held_item.is_moving:
 		return
 	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
 	if not is_in_bounds(next_cell):
@@ -290,7 +300,7 @@ func step_belt(machine) -> void:
 	if next_machine.held_item != null:
 		return
 	var item: Item = machine.held_item
-	next_machine.held_item = item
+	hand_off(next_machine, item)
 	machine.held_item = null
 	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
@@ -319,7 +329,7 @@ func step_machine(machine, delta) -> void:
 		var item: Item = Item_scene.instantiate()
 		item.setup(out_data)
 		items_parent.add_child(item)
-		next_machine.held_item = item
+		hand_off(next_machine, item)
 		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
 func step_splitter(machine) -> void:
@@ -348,7 +358,7 @@ func step_splitter(machine) -> void:
 	if next_machine.held_item != null:
 		return
 	var item: Item = machine.held_item
-	next_machine.held_item = item
+	hand_off(next_machine, item)
 	machine.held_item = null
 	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
@@ -379,6 +389,12 @@ func step_output_window(machine, delta) -> void:
 		var item: Item = Item_scene.instantiate()
 		item.setup(machine.spawn_data)
 		items_parent.add_child(item)
-		next_machine.held_item = item
+		hand_off(next_machine, item)
 		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 		machine.spawn_timer = machine.spawn_interval
+
+func hand_off(next_machine: Machine, item: Item):
+	next_machine.held_item = item
+	if next_machine.machine_data.type == GlobalEnums.MachineType.BELT:
+			next_machine.split_index = (next_machine.split_index + 1) % 4
+			next_machine.merge_wait = 0

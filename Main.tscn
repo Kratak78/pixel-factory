@@ -12,8 +12,10 @@
 [ext_resource type="Resource" uid="uid://bai7obv4kc6bf" path="res://machines/Machine_Definitions/splitter.tres" id="7_03owx"]
 [ext_resource type="Resource" uid="uid://dqwxi6oqqjffv" path="res://machines/Machine_Definitions/smelter.tres" id="9_wkp8b"]
 [ext_resource type="Resource" uid="uid://dqvte0aqwyitj" path="res://machines/Machine_Definitions/assembler.tres" id="10_20pc6"]
+[ext_resource type="Resource" uid="uid://bypg7504gpphj" path="res://Items/Item_Definitions/copper_ore.tres" id="12_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://cg27468kaphjo" path="res://machines/Machine_Visuals/scrap.tscn" id="13_c6i3y"]
 [ext_resource type="Resource" uid="uid://dvuwjdr8h5s2h" path="res://machines/Machine_Definitions/input_window.tres" id="14_j4qnp"]
+[ext_resource type="Resource" uid="uid://dvp0cvx8r4cr8" path="res://Items/Item_Definitions/gold_ore.tres" id="14_kjvhd"]
 [ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
@@ -25,7 +27,6 @@ metadata/_custom_type_script = "uid://bs11313ooajgi"
 [node name="Main" type="Node2D" unique_id=588339112]
 script = ExtResource("1_glv2v")
 Item_scene = ExtResource("2_03owx")
-test_item = ExtResource("3_5vvyt")
 machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 0: SubResource("Resource_5vvyt"),
 1: ExtResource("2_uu6xs"),
@@ -35,6 +36,9 @@ machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 5: ExtResource("9_wkp8b"),
 6: ExtResource("10_20pc6")
 })
+copper_ore = ExtResource("12_sc1dx")
+iron_ore = ExtResource("3_5vvyt")
+gold_ore = ExtResource("14_kjvhd")
 scrap_pile = ExtResource("13_c6i3y")
 input_window_stats = ExtResource("14_j4qnp")
 output_window_stats = ExtResource("15_fpfj3")

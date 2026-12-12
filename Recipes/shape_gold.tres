@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cc5x21w87sv22"]
 
 [ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_yq7b3"]
-[ext_resource type="Resource" uid="uid://b7bk77qi3wlnj" path="res://Items/Item_Definitions/gold_rod.tres" id="2_yq7b3"]
+[ext_resource type="Resource" uid="uid://cnojd3d8yqun1" path="res://Items/Item_Definitions/gold_ingot.tres" id="2_yq7b3"]
 [ext_resource type="Resource" uid="uid://jas1ks1321g2" path="res://Items/Item_Definitions/gold_gear.tres" id="3_mgrbp"]
 [ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="4_o4tya"]
 

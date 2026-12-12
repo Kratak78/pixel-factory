@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="1_c4c48"]
 [ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="2_llh1w"]
+[ext_resource type="Resource" uid="uid://c6s1imjdl6fun" path="res://Recipes/assemble_copper.tres" id="2_p6oxm"]
+[ext_resource type="Resource" uid="uid://corcabc5ubtda" path="res://Recipes/assemble_gold.tres" id="3_fvstv"]
 [ext_resource type="PackedScene" uid="uid://c3nls00rd3syu" path="res://machines/Machine_Visuals/assembler.tscn" id="3_llh1w"]
+[ext_resource type="Resource" uid="uid://vu8bkn2fnqo0" path="res://Recipes/assemble_iron.tres" id="4_akrkk"]
 
 [resource]
 script = ExtResource("2_llh1w")
 display_name = "Assembler"
 visual = ExtResource("3_llh1w")
 type = 6
+recipes = Array[ExtResource("1_c4c48")]([ExtResource("2_p6oxm"), ExtResource("3_fvstv"), ExtResource("4_akrkk")])
 metadata/_custom_type_script = "uid://bs11313ooajgi"

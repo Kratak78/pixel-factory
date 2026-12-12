@@ -4,11 +4,13 @@
 [ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="1_7t33e"]
 [ext_resource type="PackedScene" uid="uid://ptf313i15acf" path="res://machines/Machine_Visuals/extruder.tscn" id="2_0dryk"]
 [ext_resource type="Resource" uid="uid://etpp8u7xvlx4" path="res://Recipes/extrude_iron.tres" id="2_j7u2q"]
+[ext_resource type="Resource" uid="uid://glinyen0khvl" path="res://Recipes/extrude_gold.tres" id="3_nmvt3"]
+[ext_resource type="Resource" uid="uid://48rk134qjncr" path="res://Recipes/extrude_copper.tres" id="4_n1n33"]
 
 [resource]
 script = ExtResource("1_0dryk")
 display_name = "Extruder"
 visual = ExtResource("2_0dryk")
 type = 2
-recipes = Array[ExtResource("1_7t33e")]([ExtResource("2_j7u2q")])
+recipes = Array[ExtResource("1_7t33e")]([ExtResource("2_j7u2q"), ExtResource("3_nmvt3"), ExtResource("4_n1n33")])
 metadata/_custom_type_script = "uid://bs11313ooajgi"
