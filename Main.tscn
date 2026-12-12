@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://dqwxi6oqqjffv" path="res://machines/Machine_Definitions/smelter.tres" id="9_wkp8b"]
 [ext_resource type="Resource" uid="uid://dqvte0aqwyitj" path="res://machines/Machine_Definitions/assembler.tres" id="10_20pc6"]
 [ext_resource type="PackedScene" uid="uid://cg27468kaphjo" path="res://machines/Machine_Visuals/scrap.tscn" id="13_c6i3y"]
+[ext_resource type="Resource" uid="uid://dvuwjdr8h5s2h" path="res://machines/Machine_Definitions/input_window.tres" id="14_j4qnp"]
+[ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
@@ -34,6 +36,8 @@ machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 6: ExtResource("10_20pc6")
 })
 scrap_pile = ExtResource("13_c6i3y")
+input_window_stats = ExtResource("14_j4qnp")
+output_window_stats = ExtResource("15_fpfj3")
 selected_machine = ExtResource("2_uu6xs")
 
 [node name="Buildings" type="Node2D" parent="." unique_id=2009505921]

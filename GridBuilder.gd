@@ -15,6 +15,11 @@ extends Node2D
 var scrap_hp: Dictionary[Vector2i, int] = {}
 var scrap : Dictionary[Vector2i, Node2D] = {}
 
+signal item_delivered(item_data: ItemData)
+var spawners_active: bool = true
+@export var input_window_stats: MachineStats
+@export var output_window_stats: MachineStats
+
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
 @onready var items_parent: Node2D = $Items
@@ -42,6 +47,10 @@ func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
 	ghost.size = Vector2(cell_size, cell_size)
 	ghost_visual_update()
+	
+	create_window(Vector2i(0, 7), output_window_stats, GlobalEnums.Direction.EAST, test_item)
+	create_window(Vector2i(19, 7), input_window_stats, GlobalEnums.Direction.WEST)
+	
 	for value in machine_selection.values():
 		var button := Button.new()
 		button.text = value.display_name
@@ -61,6 +70,18 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	if cells[origin.y * WIDTH + origin.x] != 0:
 		return
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
+	place_machine(next_id)
+	next_id += 1
+
+func create_window(origin: Vector2i, machine: MachineStats, dir: GlobalEnums.Direction, spawn_data: ItemData = null):
+	if not is_in_bounds(origin) or machine == null:
+		return
+	if cells[origin.y * WIDTH + origin.x] != 0:
+		return
+	var window := Machine.new(machine, origin, dir)
+	window.is_locked = true
+	window.spawn_data = spawn_data
+	machines[next_id] = window
 	place_machine(next_id)
 	next_id += 1
 
@@ -150,6 +171,8 @@ func wipe_machine(cell: Vector2i) -> MachineStats:
 	var id: int = cells[cell.y * WIDTH + cell.x]
 	if id < 2:
 		return
+	if machines[id].is_locked:
+		return
 	cells[cell.y * WIDTH + cell.x] = 0
 	var machine: MachineStats = machines[id].machine_data
 	if machines[id].held_item != null:
@@ -166,6 +189,8 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 		return null
 	var id: int = cells[cell.y * WIDTH + cell.x]
 	if id < 2:
+		return
+	if machines[id].is_locked:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
 	if scrap_pile != null:
@@ -238,6 +263,10 @@ func update_items(delta: float) -> void:
 				step_machine(machine, delta)
 			GlobalEnums.MachineType.SPLITTER:
 				step_splitter(machine)
+			GlobalEnums.MachineType.INPUT_WINDOW:
+				step_input_window(machine)
+			GlobalEnums.MachineType.OUTPUT_WINDOW:
+				step_output_window(machine, delta)
 
 func step_belt(machine) -> void:
 	if machine.held_item == null or machine.held_item.is_moving:
@@ -315,3 +344,34 @@ func step_splitter(machine) -> void:
 	next_machine.held_item = item
 	machine.held_item = null
 	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
+
+func step_input_window(machine) -> void:
+	if machine.held_item != null and not machine.held_item.is_moving:
+		var data = machine.held_item.data
+		machine.held_item.queue_free()
+		machine.held_item = null
+		item_delivered.emit(data)
+		print("delivered: ", data.display_name)
+
+func step_output_window(machine, delta) -> void:
+	if not spawners_active or machine.spawn_data == null:
+		return
+	machine.spawn_timer -= delta
+	if machine.spawn_timer <= 0:
+		var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
+		if not is_in_bounds(next_cell):
+			return
+		var next_cell_id = cells[vec_to_linear(next_cell)]
+		if next_cell_id < 2:
+			return
+		var next_machine = machines[next_cell_id]
+		if not next_machine.can_accept_from(machine.rotation):
+			return
+		if next_machine.held_item != null:
+			return
+		var item: Item = Item_scene.instantiate()
+		item.setup(machine.spawn_data)
+		items_parent.add_child(item)
+		next_machine.held_item = item
+		item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
+		machine.spawn_timer = machine.spawn_interval

@@ -7,7 +7,9 @@ enum MachineType{
 	SHAPER,
 	SPLITTER,
 	SMELTER,
-	ASSEMBLER
+	ASSEMBLER,
+	OUTPUT_WINDOW,
+	INPUT_WINDOW
 }
 
 enum Direction{

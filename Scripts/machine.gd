@@ -10,6 +10,10 @@ var input_buffer: Dictionary[ItemData, int] = {}
 var craft_timer: float = 0.0
 var output_queue: Array[ItemData] = []
 var split_index: int = 0
+@export var is_locked: bool = false
+@export var spawn_data: ItemData = null
+@export var spawn_interval: float = 1.0
+var spawn_timer: float = 0.0
 
 func _init(_machine_data: MachineStats, _origin: Vector2i, _rotation: GlobalEnums.Direction) -> void:
 	machine_data = _machine_data
@@ -47,6 +51,8 @@ func tick_crafting(delta: float) -> void:
 			active_recipe = null
 
 func can_accept_from(push_dir: GlobalEnums.Direction) -> bool:
-	if machine_data.type == GlobalEnums.MachineType.BELT:
+	if machine_data.type == GlobalEnums.MachineType.BELT or machine_data.type == GlobalEnums.MachineType.INPUT_WINDOW:
 		return true
+	elif machine_data.type == GlobalEnums.MachineType.OUTPUT_WINDOW:
+		return false
 	return rotation == push_dir
