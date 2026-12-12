@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://vk1o1tqqqmtl"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_tqitj"]
+[ext_resource type="Texture2D" uid="uid://dd3qmt8mf5cjw" path="res://Assets/items_png/mechanism/mechanism_1.png" id="2_8sh3k"]
+
+[resource]
+script = ExtResource("1_tqitj")
+id = &"copper_mechanism"
+display_name = "Copper Mechanism"
+texture = ExtResource("2_8sh3k")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

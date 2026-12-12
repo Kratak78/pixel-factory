@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b7bk77qi3wlnj"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_kun00"]
+[ext_resource type="Texture2D" uid="uid://df2ok77xmj5ew" path="res://Assets/items_png/rods/golden_rod.png" id="2_kun00"]
+
+[resource]
+script = ExtResource("1_kun00")
+id = &"gold_rod"
+display_name = "Gold Rod"
+texture = ExtResource("2_kun00")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

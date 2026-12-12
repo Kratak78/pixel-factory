@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://dktomvokwyn73"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_7bv0x"]
+[ext_resource type="Resource" uid="uid://5ttdtv00v70s" path="res://Items/Item_Definitions/iron_ingot.tres" id="2_6htmr"]
+[ext_resource type="Resource" uid="uid://brmv71u48o0pj" path="res://Items/Item_Definitions/iron_gear.tres" id="3_1bj4p"]
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="4_70rl3"]
+
+[resource]
+script = ExtResource("4_70rl3")
+inputs = Dictionary[ExtResource("1_7bv0x"), int]({
+ExtResource("2_6htmr"): 1
+})
+outputs = Dictionary[ExtResource("1_7bv0x"), int]({
+ExtResource("3_1bj4p"): 1
+})
+craft_time = 1.5
+metadata/_custom_type_script = "uid://ksdpjt06qesa"

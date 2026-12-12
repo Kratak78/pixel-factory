@@ -49,7 +49,7 @@ func _ready() -> void:
 	ghost_visual_update()
 	
 	create_window(Vector2i(0, 7), output_window_stats, GlobalEnums.Direction.EAST, test_item)
-	create_window(Vector2i(19, 7), input_window_stats, GlobalEnums.Direction.WEST)
+	create_window(Vector2i(WIDTH - 1, 7), input_window_stats, GlobalEnums.Direction.WEST)
 	
 	for value in machine_selection.values():
 		var button := Button.new()
@@ -218,8 +218,15 @@ func incoming_belts(pos: Vector2i) -> Array[Vector2i]:
 			continue
 		if cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)] < 2:
 			continue
-		elif GlobalEnums.direction_to_vec(machines[cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)]].rotation) + dir == Vector2i.ZERO:
-			in_belts.append(dir)
+		var neighbor: Machine = machines[cells[vec_to_linear(pos + dir)]]
+		if neighbor.machine_data.type == GlobalEnums.MachineType.INPUT_WINDOW:
+			continue
+		elif neighbor.machine_data.type == GlobalEnums.MachineType.SPLITTER:
+			if GlobalEnums.direction_to_vec(neighbor.rotation) != dir:
+				in_belts.append(dir)
+		else:
+			if GlobalEnums.direction_to_vec(neighbor.rotation) + dir == Vector2i.ZERO:
+				in_belts.append(dir) 
 	return in_belts
 
 func ghost_visual_update() -> void:

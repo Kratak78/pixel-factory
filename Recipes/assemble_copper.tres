@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c6s1imjdl6fun"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_4sw8q"]
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="2_8vuc4"]
+[ext_resource type="Resource" uid="uid://dnqtpa77vfh7b" path="res://Items/Item_Definitions/copper_gear.tres" id="2_k5dy2"]
+[ext_resource type="Resource" uid="uid://dhb3k60t88aq3" path="res://Items/Item_Definitions/gold_plate.tres" id="3_8s83o"]
+[ext_resource type="Resource" uid="uid://ooi4xip7ot8f" path="res://Items/Item_Definitions/iron_rod.tres" id="4_p51uy"]
+[ext_resource type="Resource" uid="uid://vk1o1tqqqmtl" path="res://Items/Item_Definitions/copper_mechanism.tres" id="5_wu8je"]
+
+[resource]
+script = ExtResource("2_8vuc4")
+inputs = Dictionary[ExtResource("1_4sw8q"), int]({
+ExtResource("2_k5dy2"): 1,
+ExtResource("3_8s83o"): 1,
+ExtResource("4_p51uy"): 1
+})
+outputs = Dictionary[ExtResource("1_4sw8q"), int]({
+ExtResource("5_wu8je"): 1
+})
+craft_time = 3.0
+metadata/_custom_type_script = "uid://ksdpjt06qesa"

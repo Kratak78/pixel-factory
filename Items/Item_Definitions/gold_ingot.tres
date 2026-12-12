@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cnojd3d8yqun1"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_qvab6"]
+[ext_resource type="Texture2D" uid="uid://cowpyhwrhaqg5" path="res://Assets/items_png/ingots/gold_ingot.png" id="2_qvab6"]
+
+[resource]
+script = ExtResource("1_qvab6")
+id = &"gold_ingot"
+display_name = "Gold Ingot"
+texture = ExtResource("2_qvab6")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

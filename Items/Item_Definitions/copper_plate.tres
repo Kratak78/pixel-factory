@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dnlc0wyhm10eo"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_munvj"]
+[ext_resource type="Texture2D" uid="uid://bd32fu85shecg" path="res://Assets/items_png/plates/copper_plate.png" id="2_munvj"]
+
+[resource]
+script = ExtResource("1_munvj")
+id = &"copper_plate"
+display_name = "Copper Plate"
+texture = ExtResource("2_munvj")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

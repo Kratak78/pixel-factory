@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://48rk134qjncr"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_foxrd"]
+[ext_resource type="Resource" uid="uid://b6l3ng23tv4yw" path="res://Items/Item_Definitions/copper_ingot.tres" id="2_4lev1"]
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="2_bs0aj"]
+[ext_resource type="Resource" uid="uid://cvswpxkf1tbfm" path="res://Items/Item_Definitions/copper_rod.tres" id="3_nivup"]
+
+[resource]
+script = ExtResource("2_bs0aj")
+inputs = Dictionary[ExtResource("1_foxrd"), int]({
+ExtResource("2_4lev1"): 1
+})
+outputs = Dictionary[ExtResource("1_foxrd"), int]({
+ExtResource("3_nivup"): 1
+})
+craft_time = 1.5
+metadata/_custom_type_script = "uid://ksdpjt06qesa"

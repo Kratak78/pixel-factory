@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvp0cvx8r4cr8"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_7e4bm"]
+[ext_resource type="Texture2D" uid="uid://chi54juvtwkvk" path="res://Assets/items_png/raw/raw_gold.png" id="2_7e4bm"]
+
+[resource]
+script = ExtResource("1_7e4bm")
+id = &"gold_ore"
+display_name = "Gold Ore"
+texture = ExtResource("2_7e4bm")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

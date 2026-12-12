@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cvswpxkf1tbfm"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_x43tf"]
+[ext_resource type="Texture2D" uid="uid://n7sfnlljaqfg" path="res://Assets/items_png/rods/copper_rod.png" id="2_lrnei"]
+
+[resource]
+script = ExtResource("1_x43tf")
+id = &"copper_rod"
+display_name = "Copper Rod"
+texture = ExtResource("2_lrnei")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

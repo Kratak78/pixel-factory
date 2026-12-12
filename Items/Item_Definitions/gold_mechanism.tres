@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://5ibrwapx2b3u"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_u5vqs"]
+[ext_resource type="Texture2D" uid="uid://c6v2dkgngidhe" path="res://Assets/items_png/mechanism/mechanism_3.png" id="2_u5vqs"]
+
+[resource]
+script = ExtResource("1_u5vqs")
+id = &"gold_mechanism"
+display_name = "Gold Mechanism"
+texture = ExtResource("2_u5vqs")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

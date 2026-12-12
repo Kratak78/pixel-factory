@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://jas1ks1321g2"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_ky0rx"]
+[ext_resource type="Texture2D" uid="uid://d4kf2dtubk4im" path="res://Assets/items_png/gears/golden_gear.png" id="2_ky0rx"]
+
+[resource]
+script = ExtResource("1_ky0rx")
+id = &"gold_gear"
+display_name = "Gold Gear"
+texture = ExtResource("2_ky0rx")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

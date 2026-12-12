@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dnqtpa77vfh7b"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_1wbc5"]
+[ext_resource type="Texture2D" uid="uid://iel2h3ve6ka2" path="res://Assets/items_png/gears/copper_gear.png" id="2_1wbc5"]
+
+[resource]
+script = ExtResource("1_1wbc5")
+id = &"copper_gear"
+display_name = "Copper Gear"
+texture = ExtResource("2_1wbc5")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://glinyen0khvl"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_sq11t"]
+[ext_resource type="Resource" uid="uid://cnojd3d8yqun1" path="res://Items/Item_Definitions/gold_ingot.tres" id="2_mal77"]
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="2_oib3a"]
+[ext_resource type="Resource" uid="uid://b7bk77qi3wlnj" path="res://Items/Item_Definitions/gold_rod.tres" id="3_67mnn"]
+
+[resource]
+script = ExtResource("2_oib3a")
+inputs = Dictionary[ExtResource("1_sq11t"), int]({
+ExtResource("2_mal77"): 1
+})
+outputs = Dictionary[ExtResource("1_sq11t"), int]({
+ExtResource("3_67mnn"): 1
+})
+craft_time = 1.5
+metadata/_custom_type_script = "uid://ksdpjt06qesa"

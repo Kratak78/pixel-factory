@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dhb3k60t88aq3"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_tk6nu"]
+[ext_resource type="Texture2D" uid="uid://c5kg8j6wtmbew" path="res://Assets/items_png/plates/golden_plate.png" id="2_tk6nu"]
+
+[resource]
+script = ExtResource("1_tk6nu")
+id = &"gold_plate"
+display_name = "Gold Plate"
+texture = ExtResource("2_tk6nu")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"

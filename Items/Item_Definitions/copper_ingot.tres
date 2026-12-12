@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b6l3ng23tv4yw"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_pix1y"]
+[ext_resource type="Texture2D" uid="uid://bon8uc4xq0av0" path="res://Assets/items_png/ingots/copper_ingot.png" id="2_lk34n"]
+
+[resource]
+script = ExtResource("1_pix1y")
+id = &"copper_ingot"
+display_name = "Copper Ingot"
+texture = ExtResource("2_lk34n")
+metadata/_custom_type_script = "uid://dhgmi7epysj1r"
