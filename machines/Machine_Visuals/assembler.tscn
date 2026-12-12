@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://c3nls00rd3syu"]
+
+[ext_resource type="Script" uid="uid://cibmye4po221n" path="res://machines/Machine_scripts/any_machine_animation.gd" id="1_e3n42"]
+[ext_resource type="Texture2D" uid="uid://xjh51tj7jqd2" path="res://Assets/assembler_png/assembler_back_side/smelter_back_side_0001.png" id="1_kx83p"]
+[ext_resource type="Texture2D" uid="uid://stvcpqg8wvn" path="res://Assets/assembler_png/assembler_back_side/smelter_back_side_0002.png" id="2_e3n42"]
+[ext_resource type="Texture2D" uid="uid://cf3cq2gux7k71" path="res://Assets/assembler_png/assembler_back_side/smelter_back_side_0003.png" id="3_q6lh4"]
+[ext_resource type="Texture2D" uid="uid://d0iunftwqolwn" path="res://Assets/assembler_png/assembler_back_side/smelter_back_side_0004.png" id="4_62bx4"]
+[ext_resource type="Texture2D" uid="uid://bb6y7n2w0q0ko" path="res://Assets/assembler_png/assembler_right_side/smelter_right_side_0001.png" id="5_j70lm"]
+[ext_resource type="Texture2D" uid="uid://cu8dlyydw55nh" path="res://Assets/assembler_png/assembler_right_side/smelter_right_side_0002.png" id="6_npm6f"]
+[ext_resource type="Texture2D" uid="uid://t056wmslqak0" path="res://Assets/assembler_png/assembler_right_side/smelter_right_side_0003.png" id="7_143yy"]
+[ext_resource type="Texture2D" uid="uid://c4j3t68xlslsv" path="res://Assets/assembler_png/assembler_right_side/smelter_right_side_0004.png" id="8_r7xlw"]
+[ext_resource type="Texture2D" uid="uid://lloky1xpjvk0" path="res://Assets/assembler_png/assembler_left_side/smelter_left_side_0001.png" id="9_7bgec"]
+[ext_resource type="Texture2D" uid="uid://dh6p2lm22bh6g" path="res://Assets/assembler_png/assembler_left_side/smelter_left_side_0002.png" id="10_4nbiv"]
+[ext_resource type="Texture2D" uid="uid://chmxkq64qtrfo" path="res://Assets/assembler_png/assembler_left_side/smelter_left_side_0003.png" id="11_h7pma"]
+[ext_resource type="Texture2D" uid="uid://cy3vhct2f22b0" path="res://Assets/assembler_png/assembler_left_side/smelter_left_side_0004.png" id="12_wdveq"]
+[ext_resource type="Texture2D" uid="uid://umgpbb23ut2m" path="res://Assets/assembler_png/assembler_front_side/smelter_front_side_0001.png" id="13_xplqd"]
+[ext_resource type="Texture2D" uid="uid://dp2hkykmxjy7p" path="res://Assets/assembler_png/assembler_front_side/smelter_front_side_0002.png" id="14_ve1xv"]
+[ext_resource type="Texture2D" uid="uid://ca252v4msrp4b" path="res://Assets/assembler_png/assembler_front_side/smelter_front_side_0003.png" id="15_hnp48"]
+[ext_resource type="Texture2D" uid="uid://b3mte0qqixlyy" path="res://Assets/assembler_png/assembler_front_side/smelter_front_side_0004.png" id="16_tmb7g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kx83p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e3n42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q6lh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_62bx4")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_j70lm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_npm6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_143yy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_r7xlw")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_7bgec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4nbiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_h7pma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_wdveq")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_xplqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ve1xv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_hnp48")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tmb7g")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="assembler" type="Node2D" unique_id=270365083]
+script = ExtResource("1_e3n42")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1165675031]
+sprite_frames = SubResource("SpriteFrames_gu2a8")
+animation = &"left"
+frame_progress = 0.96743643

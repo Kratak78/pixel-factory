@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://dqwxi6oqqjffv"]
+
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="1_d8hrq"]
+[ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="2_05y6u"]
+[ext_resource type="Resource" uid="uid://cjk485qabhmyt" path="res://Recipes/smelt_iron.tres" id="2_kxl5v"]
+[ext_resource type="PackedScene" uid="uid://c6w7bal6rerxj" path="res://machines/Machine_Visuals/smelter.tscn" id="3_05y6u"]
+
+[resource]
+script = ExtResource("2_05y6u")
+display_name = "Smelter"
+visual = ExtResource("3_05y6u")
+type = 5
+recipes = Array[ExtResource("1_d8hrq")]([ExtResource("2_kxl5v")])
+metadata/_custom_type_script = "uid://bs11313ooajgi"

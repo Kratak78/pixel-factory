@@ -5,7 +5,9 @@ enum MachineType{
 	PRESS,
 	EXTRUDER,
 	SHAPER,
-	SPLITTER
+	SPLITTER,
+	SMELTER,
+	ASSEMBLER
 }
 
 enum Direction{
