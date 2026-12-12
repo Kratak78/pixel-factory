@@ -4,7 +4,7 @@ extends Node2D
 var direction: GlobalEnums.Direction
 var is_ready: bool = false
 
-@onready var sound: AudioStreamPlayer = $AudioStreamPlayer
+@onready var sound: AudioStreamPlayer2D = get_node_or_null("AudioStreamPlayer2D")
 
 func play_sound():
 	if sound == null:

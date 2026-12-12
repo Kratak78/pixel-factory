@@ -313,6 +313,11 @@ func step_machine(machine, delta) -> void:
 			destroy_machine(machine.origin)
 			return
 	machine.tick_crafting(delta)
+	var visual = machine_visuals[cells[vec_to_linear(machine.origin)]]
+	if machine.active_recipe != null:
+		visual.play_sound()
+	else:
+		visual.stop_sound()
 	if machine.output_queue.size() > 0:
 		var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation)
 		if not is_in_bounds(next_cell):

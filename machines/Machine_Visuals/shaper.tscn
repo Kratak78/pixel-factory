@@ -100,4 +100,5 @@ frame_progress = 0.7809268
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=85425256]
 stream = ExtResource("18_a3mnh")
+volume_db = -20.0
 bus = &"Machines"
