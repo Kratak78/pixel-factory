@@ -219,7 +219,7 @@ func update_items(delta: float) -> void:
 		match machine.machine_data.type:
 			GlobalEnums.MachineType.BELT:
 				step_belt(machine)
-			GlobalEnums.MachineType.PRESS, GlobalEnums.MachineType.EXTRUDER, GlobalEnums.MachineType.SHAPER:
+			GlobalEnums.MachineType.PRESS, GlobalEnums.MachineType.EXTRUDER, GlobalEnums.MachineType.SHAPER, GlobalEnums.MachineType.SMELTER, GlobalEnums.MachineType.ASSEMBLER:
 				step_machine(machine, delta)
 			GlobalEnums.MachineType.SPLITTER:
 				step_splitter(machine)
