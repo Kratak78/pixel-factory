@@ -21,12 +21,23 @@
 [ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
 [ext_resource type="AudioStream" uid="uid://h4sb6iigraa4" path="res://Sounds/music.wav" id="18_kjvhd"]
 [ext_resource type="Script" uid="uid://bl82i7wb58fug" path="res://Scripts/order_manager.gd" id="19_5tuhn"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="22_bg4s2"]
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="23_hhcpw"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
 display_name = "Belt"
 visual = ExtResource("6_c6i3y")
 metadata/_custom_type_script = "uid://bs11313ooajgi"
+
+[sub_resource type="LabelSettings" id="LabelSettings_gu2a8"]
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_devvj"]
+script = ExtResource("22_bg4s2")
+time = 5
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"
 
 [node name="Main" type="Node2D" unique_id=588339112]
 script = ExtResource("1_glv2v")
@@ -70,12 +81,74 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="OrderFail" type="Control" parent="UI" unique_id=1891726379]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/OrderFail" unique_id=667661349]
+layout_mode = 0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+color = Color(1, 0, 0, 0.26666668)
+
+[node name="Label" type="Label" parent="UI/OrderFail" unique_id=1230562671]
+layout_mode = 0
+offset_left = -221.0
+offset_top = -129.0
+offset_right = 226.0
+offset_bottom = -48.0
+text = "Order Timeout"
+label_settings = SubResource("LabelSettings_gu2a8")
+horizontal_alignment = 1
+
+[node name="ShiftFail" type="Control" parent="UI" unique_id=823807828]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/ShiftFail" unique_id=284561675]
+layout_mode = 0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+color = Color(1, 0, 0, 0.26666668)
+
+[node name="Label" type="Label" parent="UI/ShiftFail" unique_id=792820695]
+layout_mode = 0
+offset_left = -298.0
+offset_top = -143.0
+offset_right = 297.0
+offset_bottom = -30.0
+text = "Order Timeout
+You Failed To Meet Shift Quota"
+label_settings = SubResource("LabelSettings_gu2a8")
+horizontal_alignment = 1
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=202220053]
 stream = ExtResource("18_kjvhd")
 autoplay = true
 bus = &"Music"
 
-[node name="Node" type="Node" parent="." unique_id=256002823]
+[node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("timeout_screen", "loose_screen")]
 script = ExtResource("19_5tuhn")
+orders = Array[ExtResource("22_bg4s2")]([SubResource("Resource_devvj")])
+timeout_screen = NodePath("../UI/OrderFail")
+loose_screen = NodePath("../UI/ShiftFail")
 
 [connection signal="item_delivered" from="." to="Node" method="_on_main_item_delivered"]

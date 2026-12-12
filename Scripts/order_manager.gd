@@ -7,6 +7,10 @@ var score: int = 0
 var timer: float
 var items: Dictionary[ItemData, int]
 
+@export var lives: int = 1
+@export var timeout_screen: Control
+@export var loose_screen: Control
+
 func _ready() -> void:
 	orders.reverse()
 	next_order()
@@ -21,8 +25,19 @@ func _process(delta: float) -> void:
 		order_timeout()
 	timer -= delta
 
-func order_timeout():
-	pass
+func order_timeout() -> bool:
+	Engine.time_scale = .1
+	lives -= 1
+	if lives > 0:
+		timeout_screen.show()
+		await get_tree().create_timer(2, true, false, true).timeout
+		timeout_screen.hide()
+	else:
+		loose_screen.show()
+		return false
+	Engine.time_scale = 1.0
+	return true
+
 
 func next_order() -> void:
 	if not orders:
