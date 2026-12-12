@@ -12,8 +12,10 @@
 [ext_resource type="Resource" uid="uid://bai7obv4kc6bf" path="res://machines/Machine_Definitions/splitter.tres" id="7_03owx"]
 [ext_resource type="Resource" uid="uid://dqwxi6oqqjffv" path="res://machines/Machine_Definitions/smelter.tres" id="9_wkp8b"]
 [ext_resource type="Resource" uid="uid://dqvte0aqwyitj" path="res://machines/Machine_Definitions/assembler.tres" id="10_20pc6"]
+[ext_resource type="Resource" uid="uid://cvo4kb1mqggnx" path="res://machines/Machine_Definitions/input_tunnel.tres" id="12_2gh4u"]
 [ext_resource type="Resource" uid="uid://bypg7504gpphj" path="res://Items/Item_Definitions/copper_ore.tres" id="12_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://cg27468kaphjo" path="res://machines/Machine_Visuals/scrap.tscn" id="13_c6i3y"]
+[ext_resource type="Resource" uid="uid://dug56yc6cr75b" path="res://machines/Machine_Definitions/output_tunnel.tres" id="13_devvj"]
 [ext_resource type="Resource" uid="uid://dvuwjdr8h5s2h" path="res://machines/Machine_Definitions/input_window.tres" id="14_j4qnp"]
 [ext_resource type="Resource" uid="uid://dvp0cvx8r4cr8" path="res://Items/Item_Definitions/gold_ore.tres" id="14_kjvhd"]
 [ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
@@ -36,7 +38,9 @@ machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 3: ExtResource("6_trn2v"),
 4: ExtResource("7_03owx"),
 5: ExtResource("9_wkp8b"),
-6: ExtResource("10_20pc6")
+6: ExtResource("10_20pc6"),
+9: ExtResource("12_2gh4u"),
+10: ExtResource("13_devvj")
 })
 copper_ore = ExtResource("12_sc1dx")
 iron_ore = ExtResource("3_5vvyt")

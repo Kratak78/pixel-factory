@@ -16,11 +16,15 @@ var merge_wait: int = 0
 @export var spawn_interval: float = 1.0
 var spawn_timer: float = 0.0
 var is_junction: bool = false
+var jump: int = 0
 
 func _init(_machine_data: MachineStats, _origin: Vector2i, _rotation: GlobalEnums.Direction) -> void:
 	machine_data = _machine_data
 	origin = _origin
 	rotation = _rotation
+
+func update_jump(_j: int):
+	jump = _j
 
 func try_accept_item(item_data: ItemData) -> bool:
 	for recipe: RecipeData in machine_data.recipes:

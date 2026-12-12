@@ -9,7 +9,9 @@ enum MachineType{
 	SMELTER,
 	ASSEMBLER,
 	OUTPUT_WINDOW,
-	INPUT_WINDOW
+	INPUT_WINDOW,
+	INPUT_TUNNEL,
+	OUTPUT_TUNNEL,
 }
 
 enum Direction{
