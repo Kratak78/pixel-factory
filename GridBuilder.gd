@@ -309,7 +309,8 @@ func step_tunnel(machine, input:bool = true) -> void:
 	var item: Item = machine.held_item
 	hand_off(next_machine, item)
 	machine.held_item = null
-	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
+	item.position = cell_to_center(next_cell)
+	#item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
 func step_belt(machine) -> void:
 	if machine.held_item == null:
