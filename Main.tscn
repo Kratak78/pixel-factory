@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://dvp0cvx8r4cr8" path="res://Items/Item_Definitions/gold_ore.tres" id="14_kjvhd"]
 [ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
 [ext_resource type="AudioStream" uid="uid://h4sb6iigraa4" path="res://Sounds/music.wav" id="18_kjvhd"]
+[ext_resource type="Script" uid="uid://bl82i7wb58fug" path="res://Scripts/order_manager.gd" id="19_5tuhn"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
@@ -69,3 +70,8 @@ grow_vertical = 0
 stream = ExtResource("18_kjvhd")
 autoplay = true
 bus = &"Music"
+
+[node name="Node" type="Node" parent="." unique_id=256002823]
+script = ExtResource("19_5tuhn")
+
+[connection signal="item_delivered" from="." to="Node" method="_on_main_item_delivered"]

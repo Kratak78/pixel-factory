@@ -403,3 +403,7 @@ func hand_off(next_machine: Machine, item: Item):
 	if next_machine.machine_data.type == GlobalEnums.MachineType.BELT:
 			next_machine.split_index = (next_machine.split_index + 1) % 4
 			next_machine.merge_wait = 0
+
+
+func _on_item_delivered(item_data: ItemData) -> void:
+	pass # Replace with function body.
