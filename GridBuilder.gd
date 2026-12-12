@@ -13,7 +13,7 @@ extends Node2D
 @export var scrap_pile: PackedScene
 @export var scrap_clicks: int = 15
 var scrap_hp: Dictionary[Vector2i, int] = {}
-var scrap : Dictionary[Vector2i, Node2D] = {}
+var scrap: Dictionary[Vector2i, Node2D] = {}
 
 signal item_delivered(item_data: ItemData)
 var spawners_active: bool = true
@@ -113,7 +113,7 @@ func place_machine(id: int) -> void:
 	if visual_scene.has_method("update_visual"):
 		visual_scene.update_visual(incoming_belts(machine.origin))
 	update_neighbors(machine.origin)
-	
+
 func cell_to_center(cell: Vector2i) -> Vector2:
 	var center_x = (cell.x * cell_size) + cell_size / 2.0
 	var center_y = (cell.y * cell_size) + cell_size / 2.0

@@ -8,5 +8,4 @@ script = ExtResource("1_v01sl")
 id = &"iron_rod"
 display_name = "Iron Rod"
 texture = ExtResource("2_6u5ys")
-tint = Color(0.75686276, 1, 0, 0)
 metadata/_custom_type_script = "uid://dhgmi7epysj1r"

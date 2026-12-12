@@ -8,5 +8,4 @@ script = ExtResource("1_3axwd")
 id = &"iron_plate"
 display_name = "Iron Plate"
 texture = ExtResource("2_mv16k")
-tint = Color(1, 0, 1, 0)
 metadata/_custom_type_script = "uid://dhgmi7epysj1r"

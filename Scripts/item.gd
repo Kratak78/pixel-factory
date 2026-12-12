@@ -22,7 +22,6 @@ func apply_data() -> void:
 	if data == null:
 		return
 	sprite.texture = data.texture
-	sprite.modulate = data.tint
 
 func _process(delta: float) -> void:
 	if is_moving == true:
