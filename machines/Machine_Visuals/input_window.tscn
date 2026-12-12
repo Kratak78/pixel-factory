@@ -1,10 +1,32 @@
 [gd_scene format=3 uid="uid://cjk8st75v210n"]
 
+[ext_resource type="Texture2D" uid="uid://bxawr5gjibp51" path="res://Assets/Input_Output_png/Input/Input_0001.png" id="1_q02ql"]
+[ext_resource type="Texture2D" uid="uid://xvh3yacgo6pn" path="res://Assets/Input_Output_png/Input/Input_0002.png" id="2_4ssqu"]
+[ext_resource type="Texture2D" uid="uid://bl2td17ulmfqa" path="res://Assets/Input_Output_png/Input/Input_0003.png" id="3_t7gny"]
+[ext_resource type="Texture2D" uid="uid://m1ftuyq0i8yg" path="res://Assets/Input_Output_png/Input/Input_0004.png" id="4_7rvcf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_q02ql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4ssqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t7gny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7rvcf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
 [node name="InputWindow" type="Node2D" unique_id=891295461]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=199649049]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0, 1, 0, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1253745025]
+sprite_frames = SubResource("SpriteFrames_gu2a8")
+autoplay = "default"
