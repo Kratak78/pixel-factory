@@ -6,6 +6,16 @@ var order: OrderData
 var timer: float
 var items: Dictionary[ItemData, int]
 
+func _process(delta: float) -> void:
+	if not timer:
+		return
+	if timer < 0:
+		order_timeout()
+	timer -= delta
+
+func order_timeout():
+	pass
+
 func next_order() -> void:
 	if not orders:
 		shift_finished()
