@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cs2rpfuno0u7o"]
+
+[node name="OutputTunnel" type="Node2D" unique_id=1494849772]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1518266359]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.78431374, 0, 0.21960784, 1)

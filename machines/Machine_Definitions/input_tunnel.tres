@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MachineStats" format=3 uid="uid://cvo4kb1mqggnx"]
+
+[ext_resource type="Script" uid="uid://ksdpjt06qesa" path="res://Resource_Definitions/recipe_definition.gd" id="1_xbdhf"]
+[ext_resource type="Script" uid="uid://bs11313ooajgi" path="res://Resource_Definitions/machine_definition.gd" id="2_riy05"]
+[ext_resource type="PackedScene" uid="uid://bqh26p53ql0k" path="res://machines/Machine_Visuals/input_tunnel.tscn" id="3_riy05"]
+
+[resource]
+script = ExtResource("2_riy05")
+display_name = "Input Tunnel"
+visual = ExtResource("3_riy05")
+metadata/_custom_type_script = "uid://bs11313ooajgi"

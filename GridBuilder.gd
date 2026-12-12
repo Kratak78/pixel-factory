@@ -37,6 +37,8 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 # 0 for EMPTY
 # 1 for SCRAP
 
+var last_input_tunnel: int
+
 @export var selected_machine: MachineStats:
 	set(value): # discovered setters yay!
 		selected_machine = value
@@ -76,6 +78,13 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 	machines[next_id] = Machine.new(machine, origin, placement_rotation)
 	place_machine(next_id)
 	next_id += 1
+	if machine.type == GlobalEnums.MachineType.INPUT_TUNNEL:
+		last_input_tunnel = next_id-1
+		selected_machine = machine_selection[GlobalEnums.MachineType.OUTPUT_TUNNEL]
+	elif machine.type == GlobalEnums.MachineType.OUTPUT_TUNNEL:
+		if not last_input_tunnel:
+			return
+		machines[last_input_tunnel].update_jump(roundi((origin - machines[last_input_tunnel].origin).length()))
 
 func create_window(origin: Vector2i, machine: MachineStats, dir: GlobalEnums.Direction, spawn_data: ItemData = null):
 	if not is_in_bounds(origin) or machine == null:
@@ -278,6 +287,29 @@ func update_items(delta: float) -> void:
 				step_input_window(machine)
 			GlobalEnums.MachineType.OUTPUT_WINDOW:
 				step_output_window(machine, delta)
+			GlobalEnums.MachineType.INPUT_TUNNEL:
+				step_tunnel(machine)
+			GlobalEnums.MachineType.OUTPUT_TUNNEL:
+				step_tunnel(machine, false)
+
+func step_tunnel(machine, input:bool = true) -> void:
+	if machine.held_item.is_moving:
+		return
+	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation) * (machine.jump if input else 1)
+	if not is_in_bounds(next_cell):
+		return
+	var next_cell_id = cells[vec_to_linear(next_cell)]
+	if next_cell_id < 2:
+		return
+	var next_machine = machines[next_cell_id]
+	if not next_machine.can_accept_from(machine.rotation):
+			return
+	if next_machine.held_item != null:
+		return
+	var item: Item = machine.held_item
+	hand_off(next_machine, item)
+	machine.held_item = null
+	item.move_to(cell_to_center(machine.origin), cell_to_center(next_cell), belt_speed)
 
 func step_belt(machine) -> void:
 	if machine.held_item == null:
@@ -403,7 +435,3 @@ func hand_off(next_machine: Machine, item: Item):
 	if next_machine.machine_data.type == GlobalEnums.MachineType.BELT:
 			next_machine.split_index = (next_machine.split_index + 1) % 4
 			next_machine.merge_wait = 0
-
-
-func _on_item_delivered(item_data: ItemData) -> void:
-	pass # Replace with function body.
