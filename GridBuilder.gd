@@ -8,8 +8,12 @@ extends Node2D
 @export var test_item: ItemData
 @export var belt_speed: float = 32.0 #1 tile/sec
 
-
 @export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
+
+@export var scrap_pile: PackedScene
+@export var scrap_clicks: int = 15
+var scrap_hp: Dictionary[Vector2i, int] = {}
+var scrap : Dictionary[Vector2i, Node2D] = {}
 
 @onready var buildings_parent: Node2D = $Buildings
 @onready var ghost: ColorRect = $GhostPreview
@@ -103,8 +107,13 @@ func _process(delta: float) -> void:
 	ghost.visible = is_in_bounds(cursor_pos)
 	update_items(delta)
 
-func collect_scrap(tier: int):
-	pass # TODO: SCRAP COLLECTION
+func collect_scrap(cell: Vector2i):
+	scrap_hp[cell] -= 1
+	if scrap_hp[cell] < 1:
+		scrap_hp.erase(cell)
+		scrap[cell].queue_free()
+		scrap.erase(cell)
+		cells[vec_to_linear(cell)] = 0
 
 func vec_to_linear(vec: Vector2i):
 	return vec.y * WIDTH + vec.x
@@ -123,9 +132,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			if is_in_bounds(cursor_pos):
 				spawn_item(cursor_pos, test_item)
-		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine:
+		elif event.button_index == MOUSE_BUTTON_LEFT && not selected_machine && is_in_bounds(cursor_pos):
 			if cells[vec_to_linear(cursor_pos)] == 1:
-				collect_scrap(cells[vec_to_linear(cursor_pos)])
+				collect_scrap(cursor_pos)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			selected_machine = wipe_machine(cursor_pos)
 			ghost_visual_update()
@@ -159,6 +168,12 @@ func destroy_machine(cell: Vector2i) -> MachineStats:
 	if id < 2:
 		return
 	cells[cell.y * WIDTH + cell.x] = 1
+	if scrap_pile != null:
+		scrap_hp[cell] = scrap_clicks
+		var scrap_visual: Node2D = scrap_pile.instantiate()
+		buildings_parent.add_child(scrap_visual)
+		scrap_visual.position = cell_to_center(cell)
+		scrap[cell] = scrap_visual
 	var machine: MachineStats = machines[id].machine_data
 	if machines[id].held_item != null:
 		machines[id].held_item.queue_free()

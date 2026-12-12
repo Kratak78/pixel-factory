@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cg27468kaphjo"]
+
+[ext_resource type="Texture2D" uid="uid://wgi4cwi5j017" path="res://icon.svg" id="1_7n8wu"]
+
+[node name="ScrapVisual" type="Node2D" unique_id=966320949]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=845012562]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_7n8wu")
