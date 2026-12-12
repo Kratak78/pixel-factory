@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://vb613i1uss6t" path="res://Assets/gear_maker_png/gear_maker_front_side/gear_maker_front_side_0002.png" id="10_aghip"]
 [ext_resource type="Texture2D" uid="uid://bln1du50dngx2" path="res://Assets/gear_maker_png/gear_maker_front_side/gear_maker_front_side_0003.png" id="11_of7rv"]
 [ext_resource type="Texture2D" uid="uid://d23oy54u2dja1" path="res://Assets/gear_maker_png/gear_maker_front_side/gear_maker_front_side_0004.png" id="12_feg1b"]
+[ext_resource type="AudioStream" uid="uid://dm44skhc114sw" path="res://Sounds/gear_shaper.wav" id="18_a3mnh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
 animations = [{
@@ -96,3 +97,7 @@ script = ExtResource("1_d8mie")
 sprite_frames = SubResource("SpriteFrames_gu2a8")
 animation = &"left"
 frame_progress = 0.7809268
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=85425256]
+stream = ExtResource("18_a3mnh")
+bus = &"Machines"

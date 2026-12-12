@@ -4,6 +4,19 @@ extends Node2D
 var direction: GlobalEnums.Direction
 var is_ready: bool = false
 
+@onready var sound: AudioStreamPlayer = $AudioStreamPlayer
+
+func play_sound():
+	if sound == null:
+		return
+	if not sound.playing:
+		sound.play()
+
+func stop_sound():
+	if sound == null:
+		return
+	sound.stop()
+
 func set_logic_rep(_direction: GlobalEnums.Direction) -> void:
 	direction = _direction
 
