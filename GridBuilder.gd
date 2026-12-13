@@ -9,6 +9,13 @@ extends Node2D
 
 @export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
 
+@export var handbook_pages: Array[Control]
+var handbook_pos: int = 0
+var handbook_open: bool = false
+
+@export var esc_menu: Control
+@export var esc_message: Control
+
 @export var copper_ore: ItemData
 @export var iron_ore: ItemData
 @export var gold_ore: ItemData
@@ -46,6 +53,15 @@ var last_input_tunnel: int
 			ghost_visual_update()
 var ghost_visual: Node2D
 var placement_rotation: GlobalEnums.Direction
+
+func next_page() -> void:
+	handbook_pages[handbook_pos].hide()
+	handbook_pos = (handbook_pos +1) % handbook_pages.size()
+	handbook_pages[handbook_pos].show()
+
+func open_handbook():
+	handbook_pos = 0
+	handbook_pages[handbook_pos].show()
 
 func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
@@ -160,6 +176,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rotate_machine"):
 		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
 		ghost_visual_update()
+	if event.is_action_pressed("esc_menu"):
+		if esc_message:
+			esc_message.hide()
+		if esc_menu:
+			esc_menu.visible = not esc_menu.visible
+	if handbook_open and event.is_action_pressed("right_arrow"):
+		next_page()
 	if event.is_action_pressed("quick_belt"):
 		selected_machine = machine_selection[GlobalEnums.MachineType.BELT]
 	if event is InputEventMouseButton and event.is_pressed():

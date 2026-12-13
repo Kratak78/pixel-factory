@@ -40,23 +40,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_brv2w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_gkgcu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_tysh0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_ofn0s")
-}],
-"loop": 1,
-"name": &"left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("9_h72ji")
 }, {
 "duration": 1.0,
@@ -67,6 +50,23 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("12_hd6ix")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_brv2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gkgcu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_tysh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ofn0s")
 }],
 "loop": 1,
 "name": &"right",
@@ -95,8 +95,7 @@ script = ExtResource("1_v0vbc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2088888976]
 sprite_frames = SubResource("SpriteFrames_gu2a8")
-animation = &"up"
-frame_progress = 0.74091226
+animation = &"right"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=186638474]
 stream = ExtResource("18_37xjr")

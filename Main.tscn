@@ -21,8 +21,15 @@
 [ext_resource type="Resource" uid="uid://dd2qrsomoo6a2" path="res://machines/Machine_Definitions/output_window.tres" id="15_fpfj3"]
 [ext_resource type="AudioStream" uid="uid://h4sb6iigraa4" path="res://Sounds/music.wav" id="18_kjvhd"]
 [ext_resource type="Script" uid="uid://bl82i7wb58fug" path="res://Scripts/order_manager.gd" id="19_5tuhn"]
+[ext_resource type="Texture2D" uid="uid://cyh57rfcoa88p" path="res://Assets/hand_book_pages/WhereFrom_WhereTo.png" id="20_5mvff"]
+[ext_resource type="Texture2D" uid="uid://dt75g66vyrw3h" path="res://Assets/hand_book_pages/scrap.png" id="21_oye8v"]
+[ext_resource type="Texture2D" uid="uid://d1cugsnu05iaw" path="res://Assets/hand_book_pages/Bez názvu.png" id="22_40n85"]
 [ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="22_bg4s2"]
 [ext_resource type="Resource" uid="uid://bcy7fb7t72vj7" path="res://Orders/order_1.tres" id="23_bg4s2"]
+[ext_resource type="Texture2D" uid="uid://dwperh0rtnv1k" path="res://Assets/hand_book_pages/Getting_Started.png" id="23_gb15f"]
+[ext_resource type="Resource" uid="uid://1g6l8766p61l" path="res://Orders/order_2.tres" id="24_hhcpw"]
+[ext_resource type="Texture2D" uid="uid://lwcitpu088g7" path="res://Assets/hand_book_pages/basic_crafting.png" id="24_sph85"]
+[ext_resource type="Texture2D" uid="uid://deg45x4fuqr2s" path="res://Assets/hand_book_pages/crafting_mechanisms.png" id="25_o7g6l"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
@@ -34,7 +41,13 @@ metadata/_custom_type_script = "uid://bs11313ooajgi"
 font_size = 40
 font_color = Color(0, 0, 0, 1)
 
-[node name="Main" type="Node2D" unique_id=588339112]
+[sub_resource type="LabelSettings" id="LabelSettings_u6c4h"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_qk5ok"]
+font_size = 22
+
+[node name="Main" type="Node2D" unique_id=588339112 node_paths=PackedStringArray("esc_menu", "esc_message")]
 script = ExtResource("1_glv2v")
 Item_scene = ExtResource("2_03owx")
 machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
@@ -48,6 +61,8 @@ machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 9: ExtResource("12_2gh4u"),
 10: ExtResource("13_devvj")
 })
+esc_menu = NodePath("UI/EscMenu")
+esc_message = NodePath("UI/Label")
 copper_ore = ExtResource("12_sc1dx")
 iron_ore = ExtResource("3_5vvyt")
 gold_ore = ExtResource("14_kjvhd")
@@ -195,14 +210,192 @@ layout_mode = 2
 [node name="OrderLabel" type="Label" parent="UI/OrderHUD" unique_id=671654853]
 layout_mode = 2
 
+[node name="tips1" type="Control" parent="UI" unique_id=1395370041]
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/tips1" unique_id=2010814931]
+layout_mode = 0
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 150.0
+color = Color(0.49019608, 0.6156863, 0.6, 1)
+
+[node name="Label" type="Label" parent="UI/tips1" unique_id=301632660]
+layout_mode = 0
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 150.0
+text = "Well done!
+Now let's pick up the pace..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EscMenu" type="Control" parent="UI" unique_id=882709357]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/EscMenu" unique_id=2144019749]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34117648)
+
+[node name="Label" type="Label" parent="UI/EscMenu" unique_id=519630539]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 40.0
+grow_horizontal = 2
+text = "(not pause) Menu"
+label_settings = SubResource("LabelSettings_u6c4h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/EscMenu" unique_id=371315831]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Machine Atlas"
+
+[node name="MachineAtlas" type="Control" parent="UI" unique_id=30479874]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/MachineAtlas" unique_id=1243701096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1735, 0.16, 0.25, 1)
+
+[node name="TextureRect4" type="TextureRect" parent="UI/MachineAtlas" unique_id=2129085223]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_5mvff")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/MachineAtlas" unique_id=42169297]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_oye8v")
+
+[node name="TextureRect6" type="TextureRect" parent="UI/MachineAtlas" unique_id=580059834]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("22_40n85")
+
+[node name="TextureRect" type="TextureRect" parent="UI/MachineAtlas" unique_id=1288585669]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("23_gb15f")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MachineAtlas" unique_id=1522776788]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("24_sph85")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/MachineAtlas" unique_id=2066893208]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("25_o7g6l")
+
+[node name="Label" type="Label" parent="UI" unique_id=1891818415]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Try out the ESC menu"
+label_settings = SubResource("LabelSettings_qk5ok")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=202220053]
 stream = ExtResource("18_kjvhd")
 autoplay = true
 bus = &"Music"
 
-[node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("timeout_screen", "loose_screen", "win_screen", "timer_label", "score_label", "order_label")]
+[node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("completion_messages", "timeout_screen", "loose_screen", "win_screen", "timer_label", "score_label", "order_label")]
 script = ExtResource("19_5tuhn")
-orders = Array[ExtResource("22_bg4s2")]([ExtResource("23_bg4s2")])
+orders = Array[ExtResource("22_bg4s2")]([ExtResource("23_bg4s2"), ExtResource("24_hhcpw")])
+completion_messages = [NodePath("../UI/tips1")]
 timeout_screen = NodePath("../UI/OrderFail")
 loose_screen = NodePath("../UI/ShiftFail")
 win_screen = NodePath("../UI/ShiftWin")

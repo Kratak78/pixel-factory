@@ -7,6 +7,8 @@ var score: int = 0
 var timer: float
 var items: Dictionary[ItemData, int]
 
+@export var completion_messages: Array[Control]
+
 @export var lives: int = 1
 @export var timeout_screen: Control
 @export var loose_screen: Control
@@ -65,7 +67,11 @@ func next_order() -> void:
 	update_hud()
 
 func order_completed(_order: OrderData):
-	pass
+	if (_order.completion_message_id):
+		print(_order.completion_message_id-1)
+		completion_messages[_order.completion_message_id-1].show()
+		await get_tree().create_timer(5, true, false, false).timeout
+		completion_messages[_order.completion_message_id-1].hide()
 
 func check_completion():
 	for i in items:
