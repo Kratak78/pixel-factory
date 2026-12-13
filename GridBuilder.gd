@@ -9,6 +9,7 @@ extends Node2D
 
 @export var machine_selection: Dictionary[GlobalEnums.MachineType, MachineStats]
 
+@export var handbook: Control
 @export var handbook_pages: Array[Control]
 var handbook_pos: int = 0
 var handbook_open: bool = false
@@ -60,8 +61,17 @@ func next_page() -> void:
 	handbook_pages[handbook_pos].show()
 
 func open_handbook():
+	handbook.show()
+	handbook_open = true
 	handbook_pos = 0
 	handbook_pages[handbook_pos].show()
+	Engine.time_scale = 0.0000001
+
+func close_handbook():
+	handbook.hide()
+	handbook_open = false
+	handbook_pages[handbook_pos].hide()
+	Engine.time_scale = 1
 
 func _ready() -> void:
 	cells.resize(WIDTH*HEIGHT)
@@ -177,6 +187,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		placement_rotation = (placement_rotation + 1) % 4 as GlobalEnums.Direction
 		ghost_visual_update()
 	if event.is_action_pressed("esc_menu"):
+		if handbook_open:
+			close_handbook()
 		if esc_message:
 			esc_message.hide()
 		if esc_menu:
@@ -459,3 +471,8 @@ func hand_off(next_machine: Machine, item: Item):
 	if next_machine.machine_data.type == GlobalEnums.MachineType.BELT:
 			next_machine.split_index = (next_machine.split_index + 1) % 4
 			next_machine.merge_wait = 0
+
+
+func _on_button_pressed() -> void: # open handbook
+	handbook_open = true
+	open_handbook()
