@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="game-jam"
+config/name="pixel factory"
 run/main_scene="uid://caexslxn1qi4y"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://Assets/icon/icon.ico"
+boot_splash/image="uid://83jw87ehduq6"
+config/icon="uid://83jw87ehduq6"
 
 [audio]
 

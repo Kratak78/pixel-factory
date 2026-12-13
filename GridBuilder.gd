@@ -48,7 +48,9 @@ var next_id: int = 2 # DO NOT USE WITHOUT INCREMENTING!!!
 var last_input_tunnel: int
 
 @export var selected_machine: MachineStats:
-	set(value): # discovered setters yay!
+	set(value):
+		if selected_machine == value:
+			return
 		selected_machine = value
 		if is_node_ready():
 			ghost_visual_update()
@@ -91,6 +93,10 @@ func _ready() -> void:
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(machine_selector.bind(value))
 		machine_menu.add_child(button)
+	if esc_message:
+		await get_tree().create_timer(6.0).timeout
+		if is_instance_valid(esc_message):
+			esc_message.hide()
 
 func machine_selector(machine: MachineStats) -> void:
 	selected_machine = machine
@@ -113,6 +119,8 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 		if not machines.has(last_input_tunnel):
 			return
 		machines[last_input_tunnel].update_jump(roundi((origin - machines[last_input_tunnel].origin).length()))
+		last_input_tunnel = 0
+		selected_machine = machine_selection[GlobalEnums.MachineType.INPUT_TUNNEL]
 
 func create_window(origin: Vector2i, machine: MachineStats, dir: GlobalEnums.Direction, spawn_data: ItemData = null):
 	if not is_in_bounds(origin) or machine == null:
@@ -208,7 +216,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				collect_scrap(cursor_pos)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			selected_machine = wipe_machine(cursor_pos)
-			ghost_visual_update()
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	var x = floori(world_pos.x / cell_size)
@@ -269,7 +276,7 @@ func incoming_belts(pos: Vector2i) -> Array[Vector2i]:
 		if cells[(pos.y + dir.y) * WIDTH + (pos.x + dir.x)] < 2:
 			continue
 		var neighbor: Machine = machines[cells[vec_to_linear(pos + dir)]]
-		if neighbor.machine_data.type == GlobalEnums.MachineType.INPUT_WINDOW:
+		if neighbor.machine_data.type == GlobalEnums.MachineType.INPUT_WINDOW or neighbor.machine_data.type == GlobalEnums.MachineType.INPUT_TUNNEL:
 			continue
 		elif neighbor.machine_data.type == GlobalEnums.MachineType.SPLITTER:
 			if GlobalEnums.direction_to_vec(neighbor.rotation) != dir:
@@ -341,6 +348,8 @@ func step_tunnel(machine, input:bool = true) -> void:
 	if next_cell_id < 2:
 		return
 	var next_machine = machines[next_cell_id]
+	if input and next_machine.machine_data.type != GlobalEnums.MachineType.OUTPUT_TUNNEL:
+		return
 	if not next_machine.can_accept_from(machine.rotation):
 			return
 	if next_machine.held_item != null:

@@ -171,6 +171,7 @@ label_settings = SubResource("LabelSettings_gu2a8")
 horizontal_alignment = 1
 
 [node name="ShiftFail" type="Control" parent="UI" unique_id=823807828]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
