@@ -9,5 +9,5 @@ script = ExtResource("2_ee3um")
 items = Dictionary[ExtResource("1_20cv4"), int]({
 ExtResource("2_cidsm"): 15
 })
-time = 60
+time = 75
 metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

@@ -171,7 +171,6 @@ label_settings = SubResource("LabelSettings_gu2a8")
 horizontal_alignment = 1
 
 [node name="ShiftFail" type="Control" parent="UI" unique_id=823807828]
-visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -202,8 +201,10 @@ horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="UI/ShiftFail" unique_id=470261181]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -50.0
+offset_top = 80.0
+offset_right = 38.0
+offset_bottom = 111.0
 text = "Play Again"
 
 [node name="ShiftWin" type="Control" parent="UI" unique_id=286422723]
@@ -239,8 +240,10 @@ horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="UI/ShiftWin" unique_id=727698431]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -50.0
+offset_top = 80.0
+offset_right = 38.0
+offset_bottom = 111.0
 text = "Play Again"
 
 [node name="OrderHUD" type="VBoxContainer" parent="UI" unique_id=99161335]
