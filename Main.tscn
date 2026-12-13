@@ -22,7 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://h4sb6iigraa4" path="res://Sounds/music.wav" id="18_kjvhd"]
 [ext_resource type="Script" uid="uid://bl82i7wb58fug" path="res://Scripts/order_manager.gd" id="19_5tuhn"]
 [ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="22_bg4s2"]
-[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="23_hhcpw"]
+[ext_resource type="Resource" uid="uid://bcy7fb7t72vj7" path="res://Orders/order_1.tres" id="23_bg4s2"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
@@ -33,11 +33,6 @@ metadata/_custom_type_script = "uid://bs11313ooajgi"
 [sub_resource type="LabelSettings" id="LabelSettings_gu2a8"]
 font_size = 40
 font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Resource" id="Resource_devvj"]
-script = ExtResource("22_bg4s2")
-time = 5
-metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"
 
 [node name="Main" type="Node2D" unique_id=588339112]
 script = ExtResource("1_glv2v")
@@ -140,15 +135,81 @@ You Failed To Meet Shift Quota"
 label_settings = SubResource("LabelSettings_gu2a8")
 horizontal_alignment = 1
 
+[node name="Button" type="Button" parent="UI/ShiftFail" unique_id=470261181]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play Again"
+
+[node name="ShiftWin" type="Control" parent="UI" unique_id=286422723]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/ShiftWin" unique_id=1505897292]
+layout_mode = 0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+color = Color(0.42215544, 0.59675086, 0.24231967, 0.26666668)
+
+[node name="Label" type="Label" parent="UI/ShiftWin" unique_id=87569193]
+layout_mode = 0
+offset_left = -298.0
+offset_top = -143.0
+offset_right = 297.0
+offset_bottom = -30.0
+text = "Shift completed!
+You have Survived the shift
+Good Job"
+label_settings = SubResource("LabelSettings_gu2a8")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="UI/ShiftWin" unique_id=727698431]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play Again"
+
+[node name="OrderHUD" type="VBoxContainer" parent="UI" unique_id=99161335]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="TimerLabel" type="Label" parent="UI/OrderHUD" unique_id=804939699]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/OrderHUD" unique_id=1222067128]
+layout_mode = 2
+
+[node name="OrderLabel" type="Label" parent="UI/OrderHUD" unique_id=671654853]
+layout_mode = 2
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=202220053]
 stream = ExtResource("18_kjvhd")
 autoplay = true
 bus = &"Music"
 
-[node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("timeout_screen", "loose_screen")]
+[node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("timeout_screen", "loose_screen", "win_screen", "timer_label", "score_label", "order_label")]
 script = ExtResource("19_5tuhn")
-orders = Array[ExtResource("22_bg4s2")]([SubResource("Resource_devvj")])
+orders = Array[ExtResource("22_bg4s2")]([ExtResource("23_bg4s2")])
 timeout_screen = NodePath("../UI/OrderFail")
 loose_screen = NodePath("../UI/ShiftFail")
+win_screen = NodePath("../UI/ShiftWin")
+timer_label = NodePath("../UI/OrderHUD/TimerLabel")
+score_label = NodePath("../UI/OrderHUD/ScoreLabel")
+order_label = NodePath("../UI/OrderHUD/OrderLabel")
 
 [connection signal="item_delivered" from="." to="Node" method="_on_main_item_delivered"]
+[connection signal="pressed" from="UI/ShiftFail/Button" to="Node" method="_on_button_pressed"]
+[connection signal="pressed" from="UI/ShiftWin/Button" to="Node" method="_on_button_pressed"]
