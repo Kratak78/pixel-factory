@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("2_38bja")
 items = Dictionary[ExtResource("1_r78s4"), int]({
-ExtResource("2_2w0no"): 10
+ExtResource("2_2w0no"): 20
 })
-time = 45
+time = 60
 completion_message_id = 1
 metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

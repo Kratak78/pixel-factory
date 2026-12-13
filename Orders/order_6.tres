@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://kg3633r6a2wd"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_20cv4"]
+[ext_resource type="Resource" uid="uid://5ibrwapx2b3u" path="res://Items/Item_Definitions/gold_mechanism.tres" id="2_cidsm"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_ee3um"]
+
+[resource]
+script = ExtResource("2_ee3um")
+items = Dictionary[ExtResource("1_20cv4"), int]({
+ExtResource("2_cidsm"): 15
+})
+time = 60
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

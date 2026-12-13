@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://dwth5i04esdpd"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_fg5a3"]
+[ext_resource type="Resource" uid="uid://5ibrwapx2b3u" path="res://Items/Item_Definitions/gold_mechanism.tres" id="2_4f6vw"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_evdr3"]
+[ext_resource type="Resource" uid="uid://5ttdtv00v70s" path="res://Items/Item_Definitions/iron_ingot.tres" id="3_6c5n0"]
+[ext_resource type="Resource" uid="uid://dfj4lroexqjx6" path="res://Items/Item_Definitions/iron_mechanism.tres" id="4_mwl05"]
+[ext_resource type="Resource" uid="uid://vk1o1tqqqmtl" path="res://Items/Item_Definitions/copper_mechanism.tres" id="5_xvud4"]
+[ext_resource type="Resource" uid="uid://cvswpxkf1tbfm" path="res://Items/Item_Definitions/copper_rod.tres" id="6_xwv4o"]
+[ext_resource type="Resource" uid="uid://dnqtpa77vfh7b" path="res://Items/Item_Definitions/copper_gear.tres" id="7_bu5st"]
+[ext_resource type="Resource" uid="uid://b7bk77qi3wlnj" path="res://Items/Item_Definitions/gold_rod.tres" id="8_irct4"]
+[ext_resource type="Resource" uid="uid://cvnql6mqtra12" path="res://Items/Item_Definitions/iron_plate.tres" id="9_551rs"]
+
+[resource]
+script = ExtResource("2_evdr3")
+items = Dictionary[ExtResource("1_fg5a3"), int]({
+ExtResource("2_4f6vw"): 34,
+ExtResource("3_6c5n0"): 47,
+ExtResource("4_mwl05"): 45,
+ExtResource("5_xvud4"): 63,
+ExtResource("6_xwv4o"): 23,
+ExtResource("7_bu5st"): 53,
+ExtResource("8_irct4"): 45,
+ExtResource("9_551rs"): 78
+})
+time = 120
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

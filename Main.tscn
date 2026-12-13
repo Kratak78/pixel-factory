@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://bl82i7wb58fug" path="res://Scripts/order_manager.gd" id="19_5tuhn"]
 [ext_resource type="Texture2D" uid="uid://cyh57rfcoa88p" path="res://Assets/hand_book_pages/WhereFrom_WhereTo.png" id="20_5mvff"]
 [ext_resource type="Texture2D" uid="uid://bltrd1r8bhwla" path="res://Assets/background/wall_png/wall_clear.png" id="20_gb15f"]
+[ext_resource type="Resource" uid="uid://c8414j8ybbvty" path="res://machines/Machine_Definitions/belt.tres" id="20_jt61w"]
 [ext_resource type="Texture2D" uid="uid://dt75g66vyrw3h" path="res://Assets/hand_book_pages/scrap.png" id="21_oye8v"]
 [ext_resource type="Texture2D" uid="uid://dq26ysrsqiqbg" path="res://Assets/background/wall_png/wall_cracked.png" id="21_sph85"]
 [ext_resource type="Texture2D" uid="uid://d1cugsnu05iaw" path="res://Assets/hand_book_pages/Bez názvu.png" id="22_40n85"]
@@ -33,6 +34,15 @@
 [ext_resource type="Texture2D" uid="uid://lwcitpu088g7" path="res://Assets/hand_book_pages/basic_crafting.png" id="24_sph85"]
 [ext_resource type="Texture2D" uid="uid://deg45x4fuqr2s" path="res://Assets/hand_book_pages/crafting_mechanisms.png" id="25_o7g6l"]
 [ext_resource type="Texture2D" uid="uid://dbvn8l1gl7uxy" path="res://Assets/background/floor.png" id="31_oye8v"]
+[ext_resource type="Resource" uid="uid://q36our0vxxn7" path="res://Orders/order_3.tres" id="34_gngx1"]
+[ext_resource type="Resource" uid="uid://q67wx5ndnknb" path="res://Orders/order_4.tres" id="35_jt61w"]
+[ext_resource type="Resource" uid="uid://btug632h5lpy" path="res://Orders/order_5.tres" id="36_v8qla"]
+[ext_resource type="Resource" uid="uid://kg3633r6a2wd" path="res://Orders/order_6.tres" id="37_y1tbi"]
+[ext_resource type="Resource" uid="uid://wjdmw16fqcko" path="res://Orders/order_7.tres" id="38_c2s76"]
+[ext_resource type="Resource" uid="uid://bd14r7juajw18" path="res://Orders/order_8.tres" id="39_f4ese"]
+[ext_resource type="Resource" uid="uid://cgck3vcpevn8t" path="res://Orders/order_9.tres" id="40_rchyr"]
+[ext_resource type="Resource" uid="uid://dkiaaxk3nww4d" path="res://Orders/order_10.tres" id="41_pljue"]
+[ext_resource type="Resource" uid="uid://dwth5i04esdpd" path="res://Orders/order_11.tres" id="42_nx4yo"]
 
 [sub_resource type="Resource" id="Resource_5vvyt"]
 script = ExtResource("2_cm0pq")
@@ -78,6 +88,7 @@ font_size = 22
 process_mode = 3
 script = ExtResource("1_glv2v")
 Item_scene = ExtResource("2_03owx")
+belt_speed = 128.0
 machine_selection = Dictionary[int, ExtResource("2_cm0pq")]({
 0: SubResource("Resource_5vvyt"),
 1: ExtResource("2_uu6xs"),
@@ -99,7 +110,7 @@ gold_ore = ExtResource("14_kjvhd")
 scrap_pile = ExtResource("13_c6i3y")
 input_window_stats = ExtResource("14_j4qnp")
 output_window_stats = ExtResource("15_fpfj3")
-selected_machine = ExtResource("2_uu6xs")
+selected_machine = ExtResource("20_jt61w")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=2094495400]
 position = Vector2(0, -1)
@@ -266,6 +277,7 @@ offset_left = -200.0
 offset_top = 50.0
 offset_right = 200.0
 offset_bottom = 150.0
+mouse_filter = 2
 color = Color(0.49019608, 0.6156863, 0.6, 1)
 
 [node name="Label" type="Label" parent="UI/tips1" unique_id=301632660]
@@ -296,6 +308,7 @@ offset_left = -250.0
 offset_top = 50.0
 offset_right = 261.0
 offset_bottom = 150.0
+mouse_filter = 2
 color = Color(0.49019608, 0.6156863, 0.6, 1)
 
 [node name="Label" type="Label" parent="UI/tips2" unique_id=546848609]
@@ -327,6 +340,7 @@ offset_left = -200.0
 offset_top = 50.0
 offset_right = 200.0
 offset_bottom = 150.0
+mouse_filter = 2
 color = Color(0.49019608, 0.6156863, 0.6, 1)
 
 [node name="Label" type="Label" parent="UI/tips3" unique_id=2074463718]
@@ -392,6 +406,7 @@ offset_right = 100.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 0
 text = "Machine Atlas"
 
 [node name="MachineAtlas" type="Control" parent="UI" unique_id=30479874]
@@ -473,6 +488,17 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("25_o7g6l")
 
+[node name="Label" type="Label" parent="UI/MachineAtlas" unique_id=1896024800]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -275.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Press → for next page | ESC to close"
+
 [node name="Label" type="Label" parent="UI" unique_id=1891818415]
 anchors_preset = 8
 anchor_left = 0.5
@@ -497,14 +523,19 @@ bus = &"Music"
 
 [node name="Node" type="Node" parent="." unique_id=256002823 node_paths=PackedStringArray("completion_messages", "timeout_screen", "loose_screen", "win_screen", "timer_label", "score_label", "order_label")]
 script = ExtResource("19_5tuhn")
-orders = Array[ExtResource("22_bg4s2")]([ExtResource("23_bg4s2"), ExtResource("24_hhcpw")])
+orders = Array[ExtResource("22_bg4s2")]([ExtResource("23_bg4s2"), ExtResource("24_hhcpw"), ExtResource("34_gngx1"), ExtResource("35_jt61w"), ExtResource("36_v8qla"), ExtResource("37_y1tbi"), ExtResource("38_c2s76"), ExtResource("39_f4ese"), ExtResource("40_rchyr"), ExtResource("41_pljue"), ExtResource("42_nx4yo")])
 completion_messages = [NodePath("../UI/tips1"), NodePath("../UI/tips2"), NodePath("../UI/tips3")]
+lives = 3
 timeout_screen = NodePath("../UI/OrderFail")
 loose_screen = NodePath("../UI/ShiftFail")
 win_screen = NodePath("../UI/ShiftWin")
 timer_label = NodePath("../UI/OrderHUD/TimerLabel")
 score_label = NodePath("../UI/OrderHUD/ScoreLabel")
 order_label = NodePath("../UI/OrderHUD/OrderLabel")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1787651121]
+position = Vector2(320, 265)
+zoom = Vector2(1.15, 1.15)
 
 [connection signal="item_delivered" from="." to="Node" method="_on_main_item_delivered"]
 [connection signal="pressed" from="UI/ShiftFail/Button" to="Node" method="_on_button_pressed"]

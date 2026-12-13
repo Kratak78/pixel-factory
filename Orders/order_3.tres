@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://q36our0vxxn7"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_wlhnf"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_gvrmw"]
+[ext_resource type="Resource" uid="uid://dnlc0wyhm10eo" path="res://Items/Item_Definitions/copper_plate.tres" id="2_lde7l"]
+[ext_resource type="Resource" uid="uid://ooi4xip7ot8f" path="res://Items/Item_Definitions/iron_rod.tres" id="3_gfaxl"]
+
+[resource]
+script = ExtResource("2_gvrmw")
+items = Dictionary[ExtResource("1_wlhnf"), int]({
+ExtResource("2_lde7l"): 30,
+ExtResource("3_gfaxl"): 34
+})
+time = 45
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

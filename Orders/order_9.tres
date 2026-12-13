@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://cgck3vcpevn8t"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_t4u2v"]
+[ext_resource type="Resource" uid="uid://cnojd3d8yqun1" path="res://Items/Item_Definitions/gold_ingot.tres" id="2_3ptj3"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_506m0"]
+[ext_resource type="Resource" uid="uid://brmv71u48o0pj" path="res://Items/Item_Definitions/iron_gear.tres" id="3_mai8w"]
+[ext_resource type="Resource" uid="uid://b6l3ng23tv4yw" path="res://Items/Item_Definitions/copper_ingot.tres" id="4_0oox8"]
+[ext_resource type="Resource" uid="uid://dhb3k60t88aq3" path="res://Items/Item_Definitions/gold_plate.tres" id="5_vycxt"]
+
+[resource]
+script = ExtResource("2_506m0")
+items = Dictionary[ExtResource("1_t4u2v"), int]({
+ExtResource("2_3ptj3"): 10,
+ExtResource("3_mai8w"): 18,
+ExtResource("4_0oox8"): 12,
+ExtResource("5_vycxt"): 15
+})
+time = 45
+completion_message_id = 3
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

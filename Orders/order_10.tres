@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://dkiaaxk3nww4d"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_ry0y6"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_drkwo"]
+[ext_resource type="Resource" uid="uid://5ibrwapx2b3u" path="res://Items/Item_Definitions/gold_mechanism.tres" id="2_kh5cq"]
+[ext_resource type="Resource" uid="uid://vk1o1tqqqmtl" path="res://Items/Item_Definitions/copper_mechanism.tres" id="3_h1dww"]
+[ext_resource type="Resource" uid="uid://dfj4lroexqjx6" path="res://Items/Item_Definitions/iron_mechanism.tres" id="4_xlo70"]
+[ext_resource type="Resource" uid="uid://dnlc0wyhm10eo" path="res://Items/Item_Definitions/copper_plate.tres" id="5_njdin"]
+[ext_resource type="Resource" uid="uid://ooi4xip7ot8f" path="res://Items/Item_Definitions/iron_rod.tres" id="6_fk0dl"]
+
+[resource]
+script = ExtResource("2_drkwo")
+items = Dictionary[ExtResource("1_ry0y6"), int]({
+ExtResource("2_kh5cq"): 14,
+ExtResource("3_h1dww"): 20,
+ExtResource("4_xlo70"): 26,
+ExtResource("5_njdin"): 9,
+ExtResource("6_fk0dl"): 18
+})
+time = 100
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://btug632h5lpy"]
+
+[ext_resource type="Script" uid="uid://dhgmi7epysj1r" path="res://Resource_Definitions/item_definition.gd" id="1_ftv2d"]
+[ext_resource type="Script" uid="uid://bdmfi3jtnvi4f" path="res://Resource_Definitions/order.gd" id="2_c5qm7"]
+[ext_resource type="Resource" uid="uid://vk1o1tqqqmtl" path="res://Items/Item_Definitions/copper_mechanism.tres" id="2_g6k6r"]
+
+[resource]
+script = ExtResource("2_c5qm7")
+items = Dictionary[ExtResource("1_ftv2d"), int]({
+ExtResource("2_g6k6r"): 10
+})
+time = 45
+metadata/_custom_type_script = "uid://bdmfi3jtnvi4f"

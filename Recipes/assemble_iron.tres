@@ -17,5 +17,5 @@ ExtResource("4_ae4ur"): 1
 outputs = Dictionary[ExtResource("1_lkvsr"), int]({
 ExtResource("5_jwbk7"): 1
 })
-craft_time = 3.0
+craft_time = 0.75
 metadata/_custom_type_script = "uid://ksdpjt06qesa"

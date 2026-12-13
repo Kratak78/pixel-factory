@@ -81,7 +81,9 @@ func _ready() -> void:
 	create_window(Vector2i(0, 4), output_window_stats, GlobalEnums.Direction.EAST, copper_ore)
 	create_window(Vector2i(0, 7), output_window_stats, GlobalEnums.Direction.EAST, gold_ore)
 	create_window(Vector2i(0, 10), output_window_stats, GlobalEnums.Direction.EAST, iron_ore)
+	create_window(Vector2i(WIDTH - 1, 4), input_window_stats, GlobalEnums.Direction.EAST)
 	create_window(Vector2i(WIDTH - 1, 7), input_window_stats, GlobalEnums.Direction.EAST)
+	create_window(Vector2i(WIDTH - 1, 10), input_window_stats, GlobalEnums.Direction.EAST)
 	
 	for value in machine_selection.values():
 		var button := Button.new()
@@ -108,7 +110,7 @@ func create_machine(origin: Vector2i, machine: MachineStats) -> void:
 		last_input_tunnel = next_id-1
 		selected_machine = machine_selection[GlobalEnums.MachineType.OUTPUT_TUNNEL]
 	elif machine.type == GlobalEnums.MachineType.OUTPUT_TUNNEL:
-		if not last_input_tunnel:
+		if not machines.has(last_input_tunnel):
 			return
 		machines[last_input_tunnel].update_jump(roundi((origin - machines[last_input_tunnel].origin).length()))
 
@@ -329,6 +331,8 @@ func update_items(delta: float) -> void:
 
 func step_tunnel(machine, input:bool = true) -> void:
 	if machine.held_item == null or machine.held_item.is_moving:
+		return
+	if input and machine.jump <= 0:
 		return
 	var next_cell = machine.origin + GlobalEnums.direction_to_vec(machine.rotation) * (machine.jump if input else 1)
 	if not is_in_bounds(next_cell):
