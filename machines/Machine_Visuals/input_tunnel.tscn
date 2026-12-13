@@ -1,12 +1,99 @@
 [gd_scene format=3 uid="uid://bqh26p53ql0k"]
 
-[node name="InputTunnel" type="Node2D" unique_id=331558796]
+[ext_resource type="Script" uid="uid://cibmye4po221n" path="res://machines/Machine_scripts/any_machine_animation.gd" id="1_ki6cy"]
+[ext_resource type="Texture2D" uid="uid://23eui6our4b8" path="res://Assets/tunnel_png/belt_down/belt_5_0001.png" id="2_7kbd3"]
+[ext_resource type="Texture2D" uid="uid://dtd16t4kcv8my" path="res://Assets/tunnel_png/belt_down/belt_5_0002.png" id="3_2spps"]
+[ext_resource type="Texture2D" uid="uid://das8wyq6y6smu" path="res://Assets/tunnel_png/belt_down/belt_5_0003.png" id="4_wvwxe"]
+[ext_resource type="Texture2D" uid="uid://divp3hqgxrduu" path="res://Assets/tunnel_png/belt_down/belt_5_0004.png" id="5_jn0iw"]
+[ext_resource type="Texture2D" uid="uid://cdq3a3lre6uxe" path="res://Assets/tunnel_png/belt_left/belt_3_0001.png" id="6_lr8yc"]
+[ext_resource type="Texture2D" uid="uid://ch5f1wwfmneo7" path="res://Assets/tunnel_png/belt_left/belt_3_0002.png" id="7_e3rdo"]
+[ext_resource type="Texture2D" uid="uid://co50o66ig18y1" path="res://Assets/tunnel_png/belt_left/belt_3_0003.png" id="8_6ng6q"]
+[ext_resource type="Texture2D" uid="uid://cn367oddyvlgp" path="res://Assets/tunnel_png/belt_left/belt_3_0004.png" id="9_0f2nv"]
+[ext_resource type="Texture2D" uid="uid://cint68g6vxprr" path="res://Assets/tunnel_png/belt_right/belt_6_0001.png" id="10_bhb3a"]
+[ext_resource type="Texture2D" uid="uid://b7602nt7l11me" path="res://Assets/tunnel_png/belt_right/belt_6_0002.png" id="11_e8u6a"]
+[ext_resource type="Texture2D" uid="uid://kd44w78g2lo2" path="res://Assets/tunnel_png/belt_right/belt_6_0003.png" id="12_pkx4o"]
+[ext_resource type="Texture2D" uid="uid://c6pwwgvkufnuh" path="res://Assets/tunnel_png/belt_right/belt_6_0004.png" id="13_y1g8w"]
+[ext_resource type="Texture2D" uid="uid://coh5dsbgi5vie" path="res://Assets/tunnel_png/belt_up/belt_1_0001.png" id="14_dv0rj"]
+[ext_resource type="Texture2D" uid="uid://cq4us102ayyhi" path="res://Assets/tunnel_png/belt_up/belt_1_0002.png" id="15_m7xd6"]
+[ext_resource type="Texture2D" uid="uid://cvhn4cyiu72bp" path="res://Assets/tunnel_png/belt_up/belt_1_0003.png" id="16_m672w"]
+[ext_resource type="Texture2D" uid="uid://bgef5ncani2f6" path="res://Assets/tunnel_png/belt_up/belt_1_0004.png" id="17_plp3q"]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=952961855]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-offset_transform_position = Vector2(-16, -16)
-mouse_filter = 2
-color = Color(0, 0.78431374, 0.21960784, 1)
+[sub_resource type="SpriteFrames" id="SpriteFrames_gu2a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7kbd3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2spps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wvwxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jn0iw")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_lr8yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e3rdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6ng6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_0f2nv")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_bhb3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e8u6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pkx4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_y1g8w")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_dv0rj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_m7xd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_m672w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_plp3q")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="InputTunnel" type="Node2D" unique_id=331558796]
+script = ExtResource("1_ki6cy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1417172610]
+sprite_frames = SubResource("SpriteFrames_gu2a8")
+animation = &"right"
+frame = 3
+frame_progress = 0.40382144
